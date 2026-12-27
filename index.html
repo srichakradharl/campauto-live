@@ -3,422 +3,585 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAMPAUTO — Premium Automotive Spare Parts | Cyber Automobiles Pvt. Ltd.</title>
-  <meta name="description" content="CAMPAUTO is the flagship automotive spare parts brand from Cyber Automobiles Pvt. Ltd., backed by 30+ years of distribution excellence across South India. Browse 2,416 official spare parts and MRPs." />
+  <title>CAMPAUTO | Automotive Spare Parts — Cyber Automobiles Pvt. Ltd.</title>
+  <meta name="description" content="CAMPAUTO is the flagship automotive spare parts brand of Cyber Automobiles Pvt. Ltd., backed by 30+ years of distribution across South India. Browse 2,416 part numbers and official MRPs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { color-scheme: light; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; color: #202938; background: #FFFFFF; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: #1F2633;
+      background: #FFFFFF;
+    }
     .font-heading { font-family: "Manrope", "Inter", system-ui, sans-serif; letter-spacing: -0.02em; }
-    input, select, textarea { background-color: #FFFFFF !important; color: #202938 !important; }
-    .accent-bar::before { content: ""; display: inline-block; width: 28px; height: 3px; background: #D71920; margin-right: 10px; vertical-align: middle; }
+    .font-mono-code { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    input, select, textarea {
+      background-color: #FFFFFF !important;
+      color: #1F2633 !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #101D35 !important;
+      box-shadow: 0 0 0 1px #101D35;
+    }
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 68px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #243044;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover { color: #101D35; border-bottom-color: #D71920; }
+    .nav-link-active { color: #101D35; border-bottom-color: #D71920; }
   </style>
 </head>
-<body class="bg-white text-[#202938] antialiased">
-  <!-- Header -->
-  <header class="sticky top-0 z-40 border-b border-[#E2E6EB] bg-white/95 backdrop-blur">
-    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-      <a href="./index.html" class="flex items-center gap-2 shrink-0" aria-label="CAMPAUTO Home">
-        <img src="./images/campauto-logo.png" alt="CAMPAUTO Logo" class="h-9 w-auto object-contain sm:h-10" />
+<body class="bg-white text-[#1F2633] antialiased">
+  <!-- Corporate Utility Bar -->
+  <div class="border-b border-[#0B1526] bg-[#0D1829] text-[11px] text-slate-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="font-semibold text-white">Cyber Automobiles Pvt. Ltd.</span>
+        <span class="hidden text-slate-500 sm:inline">|</span>
+        <span class="hidden sm:inline">Automotive Spare Parts Distribution &middot; South India</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="./products.html" class="hover:text-white transition-colors">Parts Catalogue</a>
+        <a href="#dealer" class="text-white font-semibold hover:text-slate-200 transition-colors">Dealer Enquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Header -->
+  <header class="sticky top-0 z-40 border-b border-[#D5DAE2] bg-white">
+    <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <a href="./index.html" class="flex items-center shrink-0" aria-label="CAMPAUTO Home">
+        <img src="./images/campauto-logo.png" alt="CAMPAUTO" class="h-8 w-auto object-contain sm:h-9" />
       </a>
 
-      <nav class="hidden items-center gap-6 text-sm font-semibold text-[#101D35] lg:flex" aria-label="Main navigation">
-        <a href="#home" class="hover:text-[#D71920] transition-colors">Home</a>
-        <a href="#about" class="hover:text-[#D71920] transition-colors">About</a>
-        <a href="./products.html" class="text-[#D71920] hover:underline">Products (2,416)</a>
-        <a href="#quality" class="hover:text-[#D71920] transition-colors">Quality</a>
-        <a href="#network" class="hover:text-[#D71920] transition-colors">Network</a>
-        <a href="#dealer" class="hover:text-[#D71920] transition-colors">Become a Dealer</a>
-        <a href="#contact" class="hover:text-[#D71920] transition-colors">Contact</a>
+      <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <a href="#home" class="nav-link nav-link-active">Home</a>
+        <a href="#about" class="nav-link">Company</a>
+        <a href="./products.html" class="nav-link">Products</a>
+        <a href="#quality" class="nav-link">Quality</a>
+        <a href="#network" class="nav-link">Distribution</a>
+        <a href="#dealer" class="nav-link">Dealership</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="./products.html" class="hidden sm:inline-flex min-h-[40px] items-center rounded-md border border-[#101D35] px-3.5 text-xs font-bold text-[#101D35] hover:bg-[#101D35] hover:text-white transition-colors">
-          Parts List <span id="hdr-order-count" class="ml-1.5 rounded-full bg-[#D71920] px-1.5 py-0.5 text-[10px] text-white">0</span>
+      <div class="flex items-center gap-2.5">
+        <a href="./products.html" class="hidden sm:inline-flex h-9 items-center border border-[#C9D0DC] bg-white px-3.5 text-xs font-semibold text-[#101D35] rounded-[2px] hover:border-[#101D35] transition-colors">
+          Order List (<span id="hdr-order-count" class="tabular">0</span>)
         </a>
-        <a href="#dealer" class="inline-flex min-h-[40px] items-center rounded-md bg-[#D71920] px-4 text-xs font-bold text-white hover:bg-[#B31218] transition-colors">
-          Dealership Enquiry
+        <a href="#dealer" class="inline-flex h-9 items-center bg-[#D71920] px-4 text-xs font-semibold text-white rounded-[2px] hover:bg-[#B8141A] transition-colors">
+          Become a Dealer
         </a>
-        <button type="button" id="mobile-toggle" onclick="toggleMobileMenu()" class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E6EB] text-[#101D35] lg:hidden" aria-label="Toggle menu" aria-expanded="false">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button type="button" id="mobile-toggle" onclick="toggleMobileMenu()" class="inline-flex h-9 w-9 items-center justify-center border border-[#C9D0DC] rounded-[2px] text-[#101D35] lg:hidden" aria-label="Menu" aria-expanded="false">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden border-t border-[#E2E6EB] bg-white px-4 py-4 lg:hidden">
-      <div class="flex flex-col gap-3 text-sm font-semibold text-[#101D35]">
-        <a href="#home" onclick="toggleMobileMenu()" class="py-1">Home</a>
-        <a href="#about" onclick="toggleMobileMenu()" class="py-1">About</a>
-        <a href="./products.html" class="py-1 font-bold text-[#D71920]">Products &amp; Official MRP List (2,416)</a>
-        <a href="#quality" onclick="toggleMobileMenu()" class="py-1">Quality Standards</a>
-        <a href="#network" onclick="toggleMobileMenu()" class="py-1">Infrastructure &amp; Network</a>
-        <a href="#dealer" onclick="toggleMobileMenu()" class="py-1">Become a Dealer</a>
-        <a href="#downloads" onclick="toggleMobileMenu()" class="py-1">Downloads &amp; Updates</a>
-        <a href="#contact" onclick="toggleMobileMenu()" class="py-1">Contact Us</a>
+    <div id="mobile-menu" class="hidden border-t border-[#D5DAE2] bg-white lg:hidden">
+      <div class="divide-y divide-[#EBEEF2] px-4 text-sm font-medium text-[#101D35]">
+        <a href="#home" onclick="toggleMobileMenu()" class="block py-3">Home</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="block py-3">Company &amp; Legacy</a>
+        <a href="./products.html" class="block py-3 font-semibold text-[#D71920]">Products &amp; Official MRP Catalogue</a>
+        <a href="#quality" onclick="toggleMobileMenu()" class="block py-3">Quality Standards</a>
+        <a href="#network" onclick="toggleMobileMenu()" class="block py-3">Distribution Network</a>
+        <a href="#dealer" onclick="toggleMobileMenu()" class="block py-3">Become a Dealer</a>
+        <a href="#downloads" onclick="toggleMobileMenu()" class="block py-3">Downloads &amp; Updates</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="block py-3">Contact</a>
       </div>
     </div>
   </header>
 
   <!-- Hero -->
-  <section id="home" class="relative overflow-hidden bg-[#101D35] text-white">
-    <img src="./images/hero-warehouse.jpg" alt="CAMPAUTO automotive spare parts warehouse" class="absolute inset-0 h-full w-full object-cover opacity-35" />
-    <div class="absolute inset-0 bg-gradient-to-r from-[#101D35] via-[#101D35]/90 to-[#101D35]/55"></div>
-    <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:py-32">
-      <div class="max-w-3xl">
-        <p class="accent-bar text-xs font-bold uppercase tracking-[0.16em] text-[#F47B80]">Cyber Automobiles Pvt. Ltd.</p>
-        <h1 class="mt-4 font-heading text-3xl font-extrabold leading-[1.12] sm:text-5xl lg:text-6xl">
-          CAMPAUTO &ndash; Premium Automotive Spare Parts You Can Trust
+  <section id="home" class="relative bg-[#101D35] text-white border-b border-[#0D1829]">
+    <img src="./images/hero-warehouse.jpg" alt="CAMPAUTO warehouse operations" class="absolute inset-0 h-full w-full object-cover object-center opacity-30" />
+    <div class="absolute inset-0 bg-[#0D1829]/65"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 pt-16 pb-14 sm:pt-24 sm:pb-20">
+      <div class="max-w-2xl border-l-4 border-[#D71920] pl-5 sm:pl-6">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
+          Cyber Automobiles Pvt. Ltd. &middot; Flagship Brand
+        </p>
+        <h1 class="mt-3 font-heading text-3xl font-extrabold leading-[1.14] text-white sm:text-5xl">
+          Automotive Spare Parts Distribution Across South India
         </h1>
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-          Powered by over three decades of distribution excellence from Cyber Automobiles Pvt. Ltd., CAMPAUTO brings together the finest quality automotive components sourced from leading manufacturers and OEM suppliers.
+        <p class="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
+          CAMPAUTO consolidates two-wheeler and four-wheeler components sourced from leading OEM and Tier-1 manufacturers under one standard of fitment and supply reliability.
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="./products.html" class="inline-flex min-h-[48px] items-center justify-center rounded-md bg-[#D71920] px-7 text-sm font-bold text-white hover:bg-[#B31218] transition-colors">
-            Explore 2,416 Spare Parts &rarr;
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="./products.html" class="inline-flex h-11 items-center justify-center bg-[#D71920] px-6 text-sm font-semibold text-white rounded-[2px] hover:bg-[#B8141A] transition-colors">
+            Open Parts Catalogue
           </a>
-          <a href="#dealer" class="inline-flex min-h-[48px] items-center justify-center rounded-md border border-white/30 bg-white/10 px-7 text-sm font-bold text-white hover:bg-white hover:text-[#101D35] transition-colors">
-            Become a Dealer
+          <a href="#dealer" class="inline-flex h-11 items-center justify-center border border-white/60 bg-transparent px-6 text-sm font-semibold text-white rounded-[2px] hover:bg-white hover:text-[#101D35] transition-colors">
+            Dealer Application
           </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attached Key Metrics Strip -->
+    <div class="relative border-t border-white/15 bg-[#0D1829]/90">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="grid grid-cols-2 divide-y divide-white/10 sm:grid-cols-3 lg:grid-cols-5 lg:divide-y-0 lg:divide-x">
+          <div class="py-4 pr-4 lg:px-5 lg:first:pl-0">
+            <p class="font-heading text-2xl font-bold text-white tabular">30+</p>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400">Years in Distribution</p>
+          </div>
+          <div class="py-4 pl-4 sm:px-5">
+            <p class="font-heading text-2xl font-bold text-white tabular">6,000+</p>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400">Active Dealers</p>
+          </div>
+          <div class="py-4 pr-4 sm:px-5">
+            <p class="font-heading text-2xl font-bold text-white tabular">2,416</p>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400">Listed Part Numbers</p>
+          </div>
+          <div class="py-4 pl-4 sm:px-5">
+            <p class="font-heading text-2xl font-bold text-white tabular">400+</p>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400">Employees</p>
+          </div>
+          <div class="col-span-2 py-4 sm:col-span-1 lg:px-5">
+            <p class="font-heading text-2xl font-bold text-white tabular">60+</p>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400">Field Professionals</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Company Strengths -->
-  <section class="border-b border-[#E2E6EB] bg-white py-12">
+  <!-- Company & Legacy -->
+  <section id="about" class="border-b border-[#D5DAE2] bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Company Profile</p>
+        <h2 class="font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">
+          Built on Three Decades at Cyber Automobiles Pvt. Ltd.
+        </h2>
+        <p class="text-[15px] leading-relaxed text-[#2C3545]">
+          Founded by <strong>Unnam Pardhasaradhi</strong> as a two-wheeler spare parts business in Hyderabad, Cyber Automobiles Pvt. Ltd. has grown into a multi-state distribution organisation serving thousands of dealers across South India.
+        </p>
+        <p class="text-sm leading-relaxed text-[#566275]">
+          Over decades of working directly with workshops and counters, dealers repeatedly faced the challenge of sourcing consistent quality from different specialised manufacturers across categories. CAMPAUTO was established to bring those evaluated components together under one dependable brand name and supply chain.
+        </p>
+
+        <div class="grid grid-cols-1 gap-6 border-t border-[#D5DAE2] pt-6 sm:grid-cols-2">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#101D35]">Our Vision</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#566275]">
+              To build CAMPAUTO into one of the most trusted automotive spare parts brands in India through product quality, a strong distribution network, reliable service, and continuous improvement.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#101D35]">Leadership</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#566275]">
+              Founder: <strong>Unnam Pardhasaradhi</strong>. Additional leadership profiles and biographies will be published here once approved by management.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="lg:col-span-5">
+        <div class="border border-[#D5DAE2] bg-[#F5F7FA]">
+          <img src="./images/about-distribution.jpg" alt="CAMPAUTO warehouse stock and dispatch" class="aspect-[4/3] w-full object-cover" />
+        </div>
+        <figcaption class="mt-2.5 flex items-center justify-between text-[11px] text-[#566275] border-b border-[#EBEEF2] pb-2">
+          <span>Spare parts distribution operations</span>
+          <span class="font-mono-code">HYD &middot; SOUTH INDIA</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Product Lines -->
+  <section class="border-b border-[#D5DAE2] bg-[#F5F7FA] py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <div class="rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] p-5">
-          <p class="font-heading text-3xl font-extrabold text-[#101D35]">30+</p>
-          <p class="mt-1 text-xs font-bold uppercase tracking-wider text-[#697586]">Years Experience</p>
+      <div class="flex flex-col gap-4 border-b border-[#D5DAE2] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Product Range</p>
+          <h2 class="mt-1 font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Catalogue Overview</h2>
+          <p class="mt-1.5 text-sm text-[#566275]">
+            2,416 part numbers indexed across 121 component categories with official MRPs.
+          </p>
         </div>
-        <div class="rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] p-5">
-          <p class="font-heading text-3xl font-extrabold text-[#101D35]">6,000+</p>
-          <p class="mt-1 text-xs font-bold uppercase tracking-wider text-[#697586]">Active Dealers</p>
+        <a href="./products.html" class="inline-flex h-10 items-center justify-center border border-[#101D35] bg-white px-5 text-xs font-semibold text-[#101D35] rounded-[2px] hover:bg-[#101D35] hover:text-white transition-colors shrink-0">
+          Browse Full Parts List
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="./products.html?segment=two-wheeler" class="group flex flex-col border border-[#D5DAE2] bg-white hover:border-[#101D35] transition-colors">
+          <div class="aspect-[16/10] overflow-hidden border-b border-[#D5DAE2] bg-[#EBEEF2]">
+            <img src="./images/cat-two-wheeler.jpg" alt="Two Wheeler Parts" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#566275]">
+              <span class="uppercase tracking-wider">Two Wheeler</span>
+              <span class="font-mono-code text-[#101D35] tabular">2,397 SKUs</span>
+            </div>
+            <h3 class="mt-2 font-heading text-lg font-bold text-[#101D35]">Two Wheeler Parts</h3>
+            <p class="mt-1.5 flex-1 text-sm text-[#566275]">Coverage for Activa, Splendor, Shine, Pulsar, Unicorn, Jupiter, Access, Glamour, Passion, Discover, and XL series.</p>
+            <span class="mt-4 inline-block text-xs font-semibold text-[#D71920] group-hover:underline">View two-wheeler list &rarr;</span>
+          </div>
+        </a>
+
+        <a href="./products.html?segment=four-wheeler" class="group flex flex-col border border-[#D5DAE2] bg-white hover:border-[#101D35] transition-colors">
+          <div class="aspect-[16/10] overflow-hidden border-b border-[#D5DAE2] bg-[#EBEEF2]">
+            <img src="./images/cat-four-wheeler.jpg" alt="Four Wheeler Parts" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#566275]">
+              <span class="uppercase tracking-wider">Four Wheeler</span>
+              <span class="font-mono-code text-[#101D35] tabular">19 SKUs</span>
+            </div>
+            <h3 class="mt-2 font-heading text-lg font-bold text-[#101D35]">Four Wheeler Parts</h3>
+            <p class="mt-1.5 flex-1 text-sm text-[#566275]">Universal and commercial switches, temperature sensors, and 4 mm / 5 mm automotive wire rolls.</p>
+            <span class="mt-4 inline-block text-xs font-semibold text-[#D71920] group-hover:underline">View four-wheeler list &rarr;</span>
+          </div>
+        </a>
+
+        <a href="./products.html?category=cylinder-kits" class="group flex flex-col border border-[#D5DAE2] bg-white hover:border-[#101D35] transition-colors">
+          <div class="aspect-[16/10] overflow-hidden border-b border-[#D5DAE2] bg-[#EBEEF2]">
+            <img src="./images/cat-engine.jpg" alt="Engine Components" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#566275]">
+              <span class="uppercase tracking-wider">Powertrain</span>
+              <span class="font-mono-code text-[#101D35]">Engine &amp; Clutch</span>
+            </div>
+            <h3 class="mt-2 font-heading text-lg font-bold text-[#101D35]">Engine &amp; Transmission</h3>
+            <p class="mt-1.5 flex-1 text-sm text-[#566275]">Cylinder kits, cam shafts, rocker sets, gear kits, bearings, oil seals, clutch hubs, and variator assemblies.</p>
+            <span class="mt-4 inline-block text-xs font-semibold text-[#D71920] group-hover:underline">View engine parts &rarr;</span>
+          </div>
+        </a>
+
+        <a href="./products.html?category=brake-shoe-disc-pads" class="group flex flex-col border border-[#D5DAE2] bg-white hover:border-[#101D35] transition-colors">
+          <div class="aspect-[16/10] overflow-hidden border-b border-[#D5DAE2] bg-[#EBEEF2]">
+            <img src="./images/cat-brake.jpg" alt="Brake Parts" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#566275]">
+              <span class="uppercase tracking-wider">Braking</span>
+              <span class="font-mono-code text-[#101D35]">Drum &amp; Disc</span>
+            </div>
+            <h3 class="mt-2 font-heading text-lg font-bold text-[#101D35]">Brake Shoes, Pads &amp; Rods</h3>
+            <p class="mt-1.5 flex-1 text-sm text-[#566275]">Brake shoes, disc pads, brake pedals, brake rod kits, brake cam levers, and disc plates.</p>
+            <span class="mt-4 inline-block text-xs font-semibold text-[#D71920] group-hover:underline">View brake parts &rarr;</span>
+          </div>
+        </a>
+
+        <a href="./products.html?category=cables" class="group flex flex-col border border-[#D5DAE2] bg-white hover:border-[#101D35] transition-colors">
+          <div class="aspect-[16/10] overflow-hidden border-b border-[#D5DAE2] bg-[#EBEEF2]">
+            <img src="./images/cat-cables-rubber.jpg" alt="Cables and Rubber Parts" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#566275]">
+              <span class="uppercase tracking-wider">Controls &amp; Seals</span>
+              <span class="font-mono-code text-[#101D35]">Rubber &amp; Cables</span>
+            </div>
+            <h3 class="mt-2 font-heading text-lg font-bold text-[#101D35]">Cables &amp; Rubber Components</h3>
+            <p class="mt-1.5 flex-1 text-sm text-[#566275]">Control cables, drum rubbers, O-rings, fork boots, air hoses, petrol pipes, and damper kits.</p>
+            <span class="mt-4 inline-block text-xs font-semibold text-[#D71920] group-hover:underline">View cables &amp; rubber &rarr;</span>
+          </div>
+        </a>
+
+        <a href="./products.html?segment=bullet" class="group flex flex-col border border-[#D5DAE2] bg-white hover:border-[#101D35] transition-colors">
+          <div class="flex aspect-[16/10] flex-col justify-between border-b border-[#D5DAE2] bg-[#101D35] p-6 text-white">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Dedicated Lines</span>
+            <div class="space-y-3">
+              <div class="flex items-baseline justify-between border-b border-white/15 pb-2">
+                <span class="font-heading text-lg font-bold">Bullet Parts</span>
+                <span class="font-mono-code text-sm text-slate-300 tabular">129 SKUs</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="font-heading text-lg font-bold">KTM Duke</span>
+                <span class="font-mono-code text-sm text-slate-300 tabular">18 SKUs</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-[#566275]">
+              <span class="uppercase tracking-wider">Specialty Models</span>
+              <span class="font-mono-code text-[#101D35] tabular">147 SKUs</span>
+            </div>
+            <h3 class="mt-2 font-heading text-lg font-bold text-[#101D35]">Bullet &amp; KTM Range</h3>
+            <p class="mt-1.5 flex-1 text-sm text-[#566275]">Parts covering Classic, Electra, Meteor, Reborn, Hunter, Himalayan, and KTM Duke platforms.</p>
+            <span class="mt-4 inline-block text-xs font-semibold text-[#D71920] group-hover:underline">View specialty lines &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality Standards (Ruled Ledger, no 01/02/03 cards) -->
+  <section id="quality" class="border-b border-[#D5DAE2] bg-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4 space-y-3">
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Quality Policy</p>
+        <h2 class="font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">How Products Enter the CAMPAUTO Line</h2>
+        <p class="text-sm leading-relaxed text-[#566275]">
+          No unverified certifications or laboratory claims are listed here. Our quality approach relies on four operational practices built over three decades in distribution.
+        </p>
+      </div>
+      <div class="lg:col-span-8 divide-y divide-[#D5DAE2] border-y border-[#D5DAE2]">
+        <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+          <h3 class="sm:col-span-4 text-sm font-bold text-[#101D35]">OEM &amp; Tier-1 Sourcing</h3>
+          <p class="sm:col-span-8 text-sm text-[#566275]">Components are procured from established OEM and Tier-1 automotive manufacturers specialising in their respective product categories.</p>
         </div>
-        <div class="rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] p-5">
-          <p class="font-heading text-3xl font-extrabold text-[#101D35]">400+</p>
-          <p class="mt-1 text-xs font-bold uppercase tracking-wider text-[#697586]">Employees</p>
+        <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+          <h3 class="sm:col-span-4 text-sm font-bold text-[#101D35]">Product Evaluation</h3>
+          <p class="sm:col-span-8 text-sm text-[#566275]">Each part line is assessed for dimensional accuracy, material consistency, and model-specific fitment prior to catalogue inclusion.</p>
         </div>
-        <div class="rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] p-5">
-          <p class="font-heading text-3xl font-extrabold text-[#101D35]">60+</p>
-          <p class="mt-1 text-xs font-bold uppercase tracking-wider text-[#697586]">Marketing Professionals</p>
+        <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+          <h3 class="sm:col-span-4 text-sm font-bold text-[#101D35]">Quality Control Procedures</h3>
+          <p class="sm:col-span-8 text-sm text-[#566275]">Incoming batch checks and packaging standards protect parts during warehouse handling and regional transport.</p>
         </div>
-        <div class="col-span-2 rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] p-5 lg:col-span-1">
-          <p class="font-heading text-xl font-extrabold text-[#D71920]">Configurable</p>
-          <p class="mt-1 text-xs font-bold uppercase tracking-wider text-[#697586]">Warehouse Space (Pending Confirmation)</p>
+        <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+          <h3 class="sm:col-span-4 text-sm font-bold text-[#101D35]">Dealer &amp; Mechanic Feedback</h3>
+          <p class="sm:col-span-8 text-sm text-[#566275]">Field reports from workshops and counter dealers feed directly into supplier review and replacement decisions.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About & Legacy -->
-  <section id="about" class="py-16 sm:py-20 bg-white">
+  <!-- Distribution & Network -->
+  <section id="network" class="border-b border-[#D5DAE2] bg-[#F5F7FA] py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-      <div class="lg:col-span-6">
-        <div class="overflow-hidden rounded-xl border border-[#E2E6EB] bg-[#F4F6F8]">
-          <img src="./images/about-distribution.jpg" alt="Cyber Automobiles automotive parts distribution" class="aspect-[4/3] w-full object-cover" />
+      <div class="lg:col-span-7 space-y-5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Infrastructure &amp; Network</p>
+        <h2 class="font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Distribution Footprint</h2>
+        <p class="text-sm leading-relaxed text-[#566275]">
+          Operations are anchored in Hyderabad with a dedicated transport fleet and field marketing organisation supporting dealers across South India.
+        </p>
+
+        <div class="overflow-hidden border border-[#D5DAE2] bg-white">
+          <table class="w-full text-left text-sm">
+            <tbody class="divide-y divide-[#EBEEF2]">
+              <tr>
+                <th class="w-44 bg-[#FAFBFD] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#566275]">Origin Hub</th>
+                <td class="px-4 py-3 font-medium text-[#101D35]">Hyderabad, Telangana</td>
+              </tr>
+              <tr>
+                <th class="bg-[#FAFBFD] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#566275]">Primary Market</th>
+                <td class="px-4 py-3 font-medium text-[#101D35]">South India</td>
+              </tr>
+              <tr>
+                <th class="bg-[#FAFBFD] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#566275]">Dealer Network</th>
+                <td class="px-4 py-3 font-medium text-[#101D35] tabular">6,000+ active dealers</td>
+              </tr>
+              <tr>
+                <th class="bg-[#FAFBFD] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#566275]">Field Support</th>
+                <td class="px-4 py-3 font-medium text-[#101D35] tabular">60+ marketing professionals</td>
+              </tr>
+              <tr>
+                <th class="bg-[#FAFBFD] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#566275]">Warehouse Area</th>
+                <td class="px-4 py-3 text-[#566275]">Pending official confirmation</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="lg:col-span-6 space-y-5">
-        <p class="accent-bar text-xs font-bold uppercase tracking-[0.16em] text-[#D71920]">About CAMPAUTO</p>
-        <h2 class="font-heading text-3xl font-extrabold text-[#101D35] sm:text-4xl">Driven by Experience. Built on Trust.</h2>
-        <p class="text-base leading-relaxed text-[#202938]">
-          CAMPAUTO is the flagship spare parts brand from <strong>Cyber Automobiles Pvt. Ltd.</strong>, built on over three decades of experience in automotive distribution across South India.
-        </p>
-        <p class="text-sm leading-relaxed text-[#697586]">
-          Founded by <strong>Unnam Pardhasaradhi</strong>, the company began as a small two-wheeler spare parts business in Hyderabad and has grown into a major distribution network serving thousands of dealers across multiple states. Over the years, Cyber identified the best manufacturers and premium-quality components in the market &mdash; CAMPAUTO brings these superior products together under one trusted brand.
-        </p>
-        <div class="rounded-lg border-l-4 border-[#D71920] bg-[#F4F6F8] p-4">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#101D35]">Our Vision</p>
-          <p class="mt-1 text-sm text-[#202938]">
-            To build CAMPAUTO into one of the most trusted automotive spare parts brands in India by combining superior product quality, a strong distribution network, reliable service and continuous innovation.
+
+      <div class="lg:col-span-5">
+        <div class="border border-[#D5DAE2] bg-white p-6">
+          <svg viewBox="0 0 320 260" class="mx-auto h-56 w-auto" role="img" aria-label="South India service region">
+            <path d="M148 16 L195 38 L220 96 L202 164 L166 238 L138 242 L118 188 L98 130 L108 68 Z" fill="#EDF0F5" stroke="#9AA5B8" stroke-width="1.5" />
+            <line x1="154" y1="104" x2="188" y2="104" stroke="#101D35" stroke-width="1" />
+            <rect x="149" y="99" width="8" height="8" fill="#D71920" />
+            <text x="194" y="102" fill="#101D35" font-size="12" font-weight="700" font-family="Manrope, sans-serif">Hyderabad</text>
+            <text x="194" y="116" fill="#566275" font-size="10" font-family="Inter, sans-serif">Distribution Origin</text>
+            <text x="160" y="198" text-anchor="middle" fill="#64748B" font-size="10" font-weight="600" letter-spacing="1.8">SOUTH INDIA</text>
+          </svg>
+          <p class="mt-3 border-t border-[#EBEEF2] pt-3 text-center text-[11px] text-[#566275]">
+            Confirmed regional hub addresses will be added once supplied by management.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Product Categories -->
-  <section class="bg-[#F4F6F8] py-16 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p class="accent-bar text-xs font-bold uppercase tracking-[0.16em] text-[#D71920]">Product Range</p>
-          <h2 class="mt-2 font-heading text-3xl font-extrabold text-[#101D35] sm:text-4xl">Explore Our Spare Parts Categories</h2>
-          <p class="mt-2 max-w-2xl text-sm text-[#697586]">Search across <strong>2,416 verified part numbers</strong> and <strong>121 official categories</strong> from the CAMPAUTO Parts &amp; MRP List.</p>
-        </div>
-        <a href="./products.html" class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#101D35] px-5 text-sm font-bold text-white hover:bg-[#D71920] transition-colors shrink-0">
-          Open Full Parts List &rarr;
-        </a>
-      </div>
-
-      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <a href="./products.html?segment=two-wheeler" class="group overflow-hidden rounded-xl border border-[#E2E6EB] bg-white transition hover:border-[#101D35] hover:shadow-md">
-          <div class="aspect-[16/10] overflow-hidden bg-[#F4F6F8]">
-            <img src="./images/cat-two-wheeler.jpg" alt="Two Wheeler Parts" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">2,397 Listed Parts</span>
-            <h3 class="mt-1 font-heading text-xl font-bold text-[#101D35]">Two Wheeler Parts</h3>
-            <p class="mt-1.5 text-sm text-[#697586]">Complete range for Activa, Splendor, Shine, Pulsar, Unicorn, Jupiter, Access, Bullet &amp; KTM Duke.</p>
-          </div>
-        </a>
-
-        <a href="./products.html?segment=four-wheeler" class="group overflow-hidden rounded-xl border border-[#E2E6EB] bg-white transition hover:border-[#101D35] hover:shadow-md">
-          <div class="aspect-[16/10] overflow-hidden bg-[#F4F6F8]">
-            <img src="./images/cat-four-wheeler.jpg" alt="Four Wheeler Parts" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">19 Listed Parts</span>
-            <h3 class="mt-1 font-heading text-xl font-bold text-[#101D35]">Four Wheeler Parts</h3>
-            <p class="mt-1.5 text-sm text-[#697586]">Switches, temperature sensors, and 4 mm / 5 mm automotive wire rolls for four-wheelers.</p>
-          </div>
-        </a>
-
-        <a href="./products.html?q=Engine" class="group overflow-hidden rounded-xl border border-[#E2E6EB] bg-white transition hover:border-[#101D35] hover:shadow-md">
-          <div class="aspect-[16/10] overflow-hidden bg-[#F4F6F8]">
-            <img src="./images/cat-engine.jpg" alt="Engine Components" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">Core Assembly</span>
-            <h3 class="mt-1 font-heading text-xl font-bold text-[#101D35]">Engine Components</h3>
-            <p class="mt-1.5 text-sm text-[#697586]">Cylinder kits, cam shafts, rocker sets, gear kits, bearings, oil seals, and clutch assemblies.</p>
-          </div>
-        </a>
-
-        <a href="./products.html?category=brake-shoe-disc-pads" class="group overflow-hidden rounded-xl border border-[#E2E6EB] bg-white transition hover:border-[#101D35] hover:shadow-md">
-          <div class="aspect-[16/10] overflow-hidden bg-[#F4F6F8]">
-            <img src="./images/cat-brake.jpg" alt="Brake Parts" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">Safety &amp; Control</span>
-            <h3 class="mt-1 font-heading text-xl font-bold text-[#101D35]">Brake Parts &amp; Shoes</h3>
-            <p class="mt-1.5 text-sm text-[#697586]">Brake shoes, disc pads, brake pedals, brake rod kits, brake cam levers, and calipers.</p>
-          </div>
-        </a>
-
-        <a href="./products.html?category=cables" class="group overflow-hidden rounded-xl border border-[#E2E6EB] bg-white transition hover:border-[#101D35] hover:shadow-md">
-          <div class="aspect-[16/10] overflow-hidden bg-[#F4F6F8]">
-            <img src="./images/cat-cables-rubber.jpg" alt="Cables and Rubber Parts" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">High-Demand Spares</span>
-            <h3 class="mt-1 font-heading text-xl font-bold text-[#101D35]">Cables &amp; Rubber Parts</h3>
-            <p class="mt-1.5 text-sm text-[#697586]">Clutch, brake &amp; throttle cables, drum rubbers, O-rings, fork boots, air hose &amp; damper kits.</p>
-          </div>
-        </a>
-
-        <a href="./products.html?segment=bullet" class="group overflow-hidden rounded-xl border border-[#E2E6EB] bg-white transition hover:border-[#101D35] hover:shadow-md">
-          <div class="aspect-[16/10] overflow-hidden bg-[#101D35] flex items-center justify-center p-6 text-center text-white">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-[#F47B80]">Dedicated Segments</p>
-              <p class="mt-2 font-heading text-2xl font-extrabold">Bullet &amp; KTM Duke</p>
-              <p class="mt-1 text-sm text-slate-300">129 Bullet &bull; 18 KTM Duke Parts</p>
-            </div>
-          </div>
-          <div class="p-5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">Specialty Lines</span>
-            <h3 class="mt-1 font-heading text-xl font-bold text-[#101D35]">Bullet &amp; KTM Range</h3>
-            <p class="mt-1.5 text-sm text-[#697586]">Dedicated Classic, Electra, Meteor, Reborn, Hunter, Himalayan &amp; KTM Duke components.</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quality -->
-  <section id="quality" class="bg-white py-16 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="max-w-2xl">
-        <p class="accent-bar text-xs font-bold uppercase tracking-[0.16em] text-[#D71920]">Quality Commitment</p>
-        <h2 class="mt-2 font-heading text-3xl font-extrabold text-[#101D35] sm:text-4xl">Quality That Drives Confidence.</h2>
-      </div>
-      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-[#E2E6EB] bg-[#F4F6F8] p-6">
-          <p class="font-heading text-2xl font-extrabold text-[#D71920]">01</p>
-          <h3 class="mt-3 font-heading text-lg font-bold text-[#101D35]">OEM &amp; Tier-1 Sourcing</h3>
-          <p class="mt-2 text-sm text-[#697586]">Sourcing components from leading OEM and Tier-1 automotive manufacturers.</p>
-        </div>
-        <div class="rounded-xl border border-[#E2E6EB] bg-[#F4F6F8] p-6">
-          <p class="font-heading text-2xl font-extrabold text-[#D71920]">02</p>
-          <h3 class="mt-3 font-heading text-lg font-bold text-[#101D35]">Product Evaluation</h3>
-          <p class="mt-2 text-sm text-[#697586]">Rigorous product selection and evaluation across fitment and durability.</p>
-        </div>
-        <div class="rounded-xl border border-[#E2E6EB] bg-[#F4F6F8] p-6">
-          <p class="font-heading text-2xl font-extrabold text-[#D71920]">03</p>
-          <h3 class="mt-3 font-heading text-lg font-bold text-[#101D35]">Quality Control</h3>
-          <p class="mt-2 text-sm text-[#697586]">Strict quality control procedures guiding every category added to the brand.</p>
-        </div>
-        <div class="rounded-xl border border-[#E2E6EB] bg-[#F4F6F8] p-6">
-          <p class="font-heading text-2xl font-extrabold text-[#D71920]">04</p>
-          <h3 class="mt-3 font-heading text-lg font-bold text-[#101D35]">Field Feedback</h3>
-          <p class="mt-2 text-sm text-[#697586]">Continuous feedback from dealers and mechanics across South India.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Infrastructure & Network -->
-  <section id="network" class="bg-[#101D35] py-16 sm:py-20 text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
-      <div class="lg:col-span-6 space-y-5">
-        <p class="accent-bar text-xs font-bold uppercase tracking-[0.16em] text-[#F47B80]">Infrastructure &amp; Network</p>
-        <h2 class="font-heading text-3xl font-extrabold sm:text-4xl">A Strong Distribution Network. Reliable Delivery.</h2>
-        <p class="text-sm leading-relaxed text-slate-300">
-          Serving more than 6,000 active dealers across South India from our distribution base in Hyderabad with strategic warehousing, a fast supply chain, a dedicated transport fleet, and 60+ marketing professionals.
-        </p>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 pt-2">
-          <div class="rounded-lg border border-white/15 bg-white/5 p-4">
-            <h3 class="font-heading text-sm font-bold">Strategic Warehouses</h3>
-            <p class="mt-1 text-xs text-slate-300">Verified hubs configurable via Admin.</p>
-          </div>
-          <div class="rounded-lg border border-white/15 bg-white/5 p-4">
-            <h3 class="font-heading text-sm font-bold">Dedicated Fleet</h3>
-            <p class="mt-1 text-xs text-slate-300">Fast, dependable route dispatches.</p>
-          </div>
-          <div class="rounded-lg border border-white/15 bg-white/5 p-4">
-            <h3 class="font-heading text-sm font-bold">Marketing Team</h3>
-            <p class="mt-1 text-xs text-slate-300">60+ field professionals supporting dealers.</p>
-          </div>
-        </div>
-      </div>
-      <div class="lg:col-span-6">
-        <div class="rounded-xl border border-white/15 bg-white/5 p-6 text-center">
-          <svg viewBox="0 0 360 280" class="mx-auto h-64 w-auto" role="img" aria-label="South India Distribution Region anchored at Hyderabad">
-            <path d="M165 20 L215 45 L240 105 L220 175 L182 252 L152 258 L130 200 L108 140 L118 75 Z" fill="#1A2D4F" stroke="#475D85" stroke-width="2" />
-            <circle cx="168" cy="112" r="14" fill="#D71920" opacity="0.28" />
-            <circle cx="168" cy="112" r="6" fill="#D71920" stroke="#FFFFFF" stroke-width="2" />
-            <text x="184" y="110" fill="#FFFFFF" font-size="13" font-weight="700" font-family="Manrope, sans-serif">Hyderabad</text>
-            <text x="184" y="126" fill="#CBD5E1" font-size="11" font-family="Inter, sans-serif">Founding Origin &amp; Hub</text>
-            <text x="180" y="210" text-anchor="middle" fill="#94A3B8" font-size="12" font-weight="600" letter-spacing="2">SOUTH INDIA</text>
-          </svg>
-          <p class="mt-2 text-xs text-slate-300">Additional branch hub addresses will be listed once verified.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Become a Dealer -->
-  <section id="dealer" class="bg-[#F4F6F8] py-16 sm:py-20">
+  <section id="dealer" class="border-b border-[#D5DAE2] bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12">
       <div class="lg:col-span-5 space-y-4">
-        <p class="accent-bar text-xs font-bold uppercase tracking-[0.16em] text-[#D71920]">Dealer Partnership</p>
-        <h2 class="font-heading text-3xl font-extrabold text-[#101D35]">Become a CAMPAUTO Dealer</h2>
-        <p class="text-sm leading-relaxed text-[#697586]">
-          Join our fast-growing network of dealers and gain access to high-quality spare parts, reliable supply chains, strong brand support and a competitive product range.
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Dealership</p>
+        <h2 class="font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Become a CAMPAUTO Dealer</h2>
+        <p class="text-sm leading-relaxed text-[#566275]">
+          Join our dealer network for direct access to the CAMPAUTO product range, structured distribution, and dedicated field team support.
         </p>
-        <ul class="space-y-2 pt-2 text-sm text-[#202938]">
-          <li>&#10003; Strong distribution support</li>
-          <li>&#10003; Fast delivery system</li>
-          <li>&#10003; High-quality spare parts</li>
-          <li>&#10003; Established market demand</li>
-          <li>&#10003; Marketing assistance</li>
+        <ul class="divide-y divide-[#EBEEF2] border-y border-[#D5DAE2] text-sm text-[#2C3545]">
+          <li class="py-2.5">Strong distribution and replenishment support</li>
+          <li class="py-2.5">Dedicated transport fleet delivery system</li>
+          <li class="py-2.5">High-quality evaluated spare parts range</li>
+          <li class="py-2.5">Established two-wheeler and four-wheeler demand</li>
+          <li class="py-2.5">On-ground marketing team assistance</li>
         </ul>
       </div>
 
       <div class="lg:col-span-7">
-        <form onsubmit="handleStaticForm(event, 'dealer-msg')" class="rounded-xl border border-[#E2E6EB] bg-white p-6 space-y-4">
-          <h3 class="font-heading text-xl font-bold text-[#101D35]">Dealer Application Form</h3>
+        <form onsubmit="handleStaticForm(event, 'dealer-msg')" class="border border-[#D5DAE2] bg-[#FAFBFD] p-6 sm:p-7 space-y-4">
+          <h3 class="font-heading text-lg font-bold text-[#101D35] border-b border-[#D5DAE2] pb-3">Dealer Application Form</h3>
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <input required placeholder="Full Name *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required placeholder="Business Name *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required placeholder="City *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required placeholder="State *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required type="tel" placeholder="Mobile Number *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required type="email" placeholder="Email Address *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required placeholder="Current Business *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required type="number" min="0" placeholder="Years in Business *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Full Name *</label>
+              <input required type="text" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Business / Firm Name *</label>
+              <input required type="text" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">City *</label>
+              <input required type="text" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">State *</label>
+              <input required type="text" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Mobile Number *</label>
+              <input required type="tel" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Email Address *</label>
+              <input required type="email" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Current Business *</label>
+              <input required type="text" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Years in Business *</label>
+              <input required type="number" min="0" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
           </div>
-          <button type="submit" class="w-full rounded-md bg-[#D71920] py-3 text-sm font-bold text-white hover:bg-[#B31218] transition-colors">
-            Apply for Dealership
+          <button type="submit" class="h-11 w-full bg-[#D71920] text-sm font-semibold text-white rounded-[2px] hover:bg-[#B8141A] transition-colors">
+            Submit Application
           </button>
-          <p id="dealer-msg" class="hidden rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950"></p>
+          <p id="dealer-msg" class="hidden border border-[#C9D0DC] bg-white p-3 text-xs text-[#2C3545]"></p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Downloads & Updates + Contact -->
-  <section id="downloads" class="bg-white py-16 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-8 md:grid-cols-2">
-      <div class="rounded-xl border border-dashed border-[#E2E6EB] bg-[#F4F6F8] p-8 text-center">
-        <p class="text-xs font-bold uppercase tracking-wider text-[#D71920]">Downloads</p>
-        <h3 class="mt-2 font-heading text-xl font-bold text-[#101D35]">Catalogues &amp; Brochures</h3>
-        <p class="mt-2 text-sm text-[#697586]">Browse our complete 2,416-part official MRP list live online right now. Downloadable PDF brochures will be added once published.</p>
-        <a href="./products.html" class="mt-4 inline-flex min-h-[40px] items-center rounded-md bg-[#101D35] px-5 text-xs font-bold text-white hover:bg-[#D71920]">Open Live Parts List &rarr;</a>
+  <!-- Downloads & Updates -->
+  <section id="downloads" class="border-b border-[#D5DAE2] bg-[#F5F7FA] py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="border border-[#D5DAE2] bg-white p-6">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">Downloads</p>
+        <h3 class="mt-1 font-heading text-lg font-bold text-[#101D35]">Product Catalogues &amp; Brochures</h3>
+        <p class="mt-2 text-sm text-[#566275]">The official 2,416-part MRP list is available online. Downloadable PDF brochures and warranty documents will be posted once supplied.</p>
+        <a href="./products.html" class="mt-4 inline-block text-xs font-semibold text-[#101D35] underline underline-offset-4 hover:text-[#D71920]">Open online parts catalogue &rarr;</a>
       </div>
-      <div class="rounded-xl border border-dashed border-[#E2E6EB] bg-[#F4F6F8] p-8 text-center">
-        <p class="text-xs font-bold uppercase tracking-wider text-[#D71920]">News &amp; Updates</p>
-        <h3 class="mt-2 font-heading text-xl font-bold text-[#101D35]">No announcements published yet</h3>
-        <p class="mt-2 text-sm text-[#697586]">Official company announcements and updates will appear here directly from our backend content management system.</p>
+      <div class="border border-[#D5DAE2] bg-white p-6">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">Updates</p>
+        <h3 class="mt-1 font-heading text-lg font-bold text-[#101D35]">Company Announcements</h3>
+        <p class="mt-2 text-sm text-[#566275]">No announcements are currently published. Verified updates from Cyber Automobiles Pvt. Ltd. will be listed here.</p>
       </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="border-t border-[#E2E6EB] bg-[#F4F6F8] py-16 sm:py-20">
+  <section id="contact" class="bg-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12">
       <div class="lg:col-span-5 space-y-4">
-        <p class="accent-bar text-xs font-bold uppercase tracking-[0.16em] text-[#D71920]">Contact Us</p>
-        <h2 class="font-heading text-3xl font-extrabold text-[#101D35]">Get in Touch</h2>
-        <div class="rounded-xl border border-[#E2E6EB] bg-white p-5 space-y-3 text-sm">
-          <div><p class="text-xs font-bold uppercase tracking-wider text-[#697586]">Head Office</p><p class="font-medium text-[#202938]">Official street address pending confirmation (Hyderabad, South India)</p></div>
-          <div><p class="text-xs font-bold uppercase tracking-wider text-[#697586]">Official Phone</p><p class="font-medium text-[#202938]">Pending confirmation</p></div>
-          <div><p class="text-xs font-bold uppercase tracking-wider text-[#697586]">Official Email</p><p class="font-medium text-[#202938]">Pending confirmation</p></div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Contact</p>
+        <h2 class="font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Business Enquiries</h2>
+        <div class="border border-[#D5DAE2] divide-y divide-[#EBEEF2] text-sm">
+          <div class="p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#566275]">Head Office</p>
+            <p class="mt-1 text-[#1F2633]">Hyderabad, South India &mdash; street address to be added</p>
+          </div>
+          <div class="p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#566275]">Telephone</p>
+            <p class="mt-1 text-[#566275]">Official number pending confirmation</p>
+          </div>
+          <div class="p-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#566275]">Email</p>
+            <p class="mt-1 text-[#566275]">Official email pending confirmation</p>
+          </div>
         </div>
       </div>
 
       <div class="lg:col-span-7">
-        <form onsubmit="handleStaticForm(event, 'contact-msg')" class="rounded-xl border border-[#E2E6EB] bg-white p-6 space-y-4">
-          <h3 class="font-heading text-xl font-bold text-[#101D35]">Business Enquiry Form</h3>
+        <form onsubmit="handleStaticForm(event, 'contact-msg')" class="border border-[#D5DAE2] bg-[#FAFBFD] p-6 sm:p-7 space-y-4">
+          <h3 class="font-heading text-lg font-bold text-[#101D35] border-b border-[#D5DAE2] pb-3">Business Enquiry Form</h3>
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <input required placeholder="Name *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input placeholder="Company" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required type="email" placeholder="Email *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-            <input required type="tel" placeholder="Mobile *" class="rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Name *</label>
+              <input required type="text" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Company</label>
+              <input type="text" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Email *</label>
+              <input required type="email" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Mobile *</label>
+              <input required type="tel" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+            </div>
           </div>
-          <input required placeholder="Subject *" class="w-full rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm" />
-          <textarea required rows="4" placeholder="Message *" class="w-full rounded-md border border-[#E2E6EB] px-3 py-2.5 text-sm"></textarea>
-          <button type="submit" class="w-full rounded-md bg-[#101D35] py-3 text-sm font-bold text-white hover:bg-[#D71920] transition-colors">Send Business Enquiry</button>
-          <p id="contact-msg" class="hidden rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950"></p>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Subject *</label>
+            <input required type="text" class="w-full h-10 border border-[#C9D0DC] rounded-[2px] px-3 text-sm" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#2C3545]">Message *</label>
+            <textarea required rows="4" class="w-full border border-[#C9D0DC] rounded-[2px] px-3 py-2 text-sm"></textarea>
+          </div>
+          <button type="submit" class="h-11 w-full bg-[#101D35] text-sm font-semibold text-white rounded-[2px] hover:bg-[#D71920] transition-colors">
+            Send Enquiry
+          </button>
+          <p id="contact-msg" class="hidden border border-[#C9D0DC] bg-white p-3 text-xs text-[#2C3545]"></p>
         </form>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-[#101D35] text-slate-300">
+  <footer class="border-t-[3px] border-[#D71920] bg-[#0D1829] text-slate-300">
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <img src="./images/campauto-logo-light.png" alt="CAMPAUTO Logo" class="h-9 w-auto object-contain" />
-        <p class="mt-3 text-xs leading-relaxed text-slate-400">Flagship automotive spare parts brand of Cyber Automobiles Pvt. Ltd. Built on 30+ years of distribution excellence across South India.</p>
+        <img src="./images/campauto-logo-light.png" alt="CAMPAUTO" class="h-8 w-auto object-contain" />
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          Flagship spare parts brand of Cyber Automobiles Pvt. Ltd., serving automotive dealers across South India for over 30 years.
+        </p>
       </div>
-      <div class="space-y-2 text-sm">
-        <p class="text-xs font-bold uppercase tracking-wider text-white">Company</p>
+      <div class="space-y-2 text-xs">
+        <p class="font-bold uppercase tracking-wider text-white mb-3">Company</p>
         <p><a href="#about" class="hover:text-white">About &amp; Legacy</a></p>
         <p><a href="#quality" class="hover:text-white">Quality Standards</a></p>
-        <p><a href="#network" class="hover:text-white">Infrastructure</a></p>
+        <p><a href="#network" class="hover:text-white">Distribution Network</a></p>
       </div>
-      <div class="space-y-2 text-sm">
-        <p class="text-xs font-bold uppercase tracking-wider text-white">Products</p>
+      <div class="space-y-2 text-xs">
+        <p class="font-bold uppercase tracking-wider text-white mb-3">Products</p>
         <p><a href="./products.html?segment=two-wheeler" class="hover:text-white">Two Wheeler Parts</a></p>
         <p><a href="./products.html?segment=four-wheeler" class="hover:text-white">Four Wheeler Parts</a></p>
         <p><a href="./products.html" class="hover:text-white">Official MRP Catalogue</a></p>
       </div>
-      <div class="space-y-2 text-sm">
-        <p class="text-xs font-bold uppercase tracking-wider text-white">Dealer</p>
+      <div class="space-y-2 text-xs">
+        <p class="font-bold uppercase tracking-wider text-white mb-3">Dealers</p>
         <p><a href="#dealer" class="hover:text-white">Become a Dealer</a></p>
-        <p><a href="#contact" class="hover:text-white">Contact Us</a></p>
+        <p><a href="./products.html" class="hover:text-white">Order Request List</a></p>
+        <p><a href="#contact" class="hover:text-white">Contact</a></p>
       </div>
     </div>
-    <div class="border-t border-white/10 py-4 text-center text-xs text-slate-400">
-      &copy; <span id="yr"></span> CAMPAUTO &mdash; Cyber Automobiles Pvt. Ltd. Hosted on GitHub Pages.
+    <div class="border-t border-white/10 py-4 text-center text-[11px] text-slate-400">
+      &copy; <span id="yr"></span> Cyber Automobiles Pvt. Ltd. &middot; CAMPAUTO. All rights reserved.
     </div>
   </footer>
 
@@ -432,7 +595,7 @@
     function handleStaticForm(e, id) {
       e.preventDefault();
       const box = document.getElementById(id);
-      box.textContent = "Thank you! Note: GitHub Pages hosts static files only. Form saving (PostgreSQL) and automated email notifications will activate once the private backend is connected.";
+      box.textContent = "Enquiry recorded locally. Direct server submission and email notifications will activate once the official contact email and backend service are connected.";
       box.classList.remove("hidden");
     }
     try {

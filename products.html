@@ -3,111 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAMPAUTO — Official Spare Parts &amp; MRP Catalogue (2,416 Parts)</title>
-  <meta name="description" content="Search and filter all 2,416 verified CAMPAUTO spare parts across 121 categories — two-wheeler, Bullet, KTM Duke, and four-wheeler components with official MRP." />
+  <title>Parts Catalogue &amp; MRP List | CAMPAUTO</title>
+  <meta name="description" content="Official CAMPAUTO spare parts catalogue covering 2,416 part numbers across 121 two-wheeler and four-wheeler categories with MRP." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root { color-scheme: light; }
-    html, body { margin: 0; padding: 0; background: #F4F6F8; color: #202938; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #F5F7FA;
+      color: #1F2633;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
     .font-heading { font-family: "Manrope", "Inter", system-ui, sans-serif; letter-spacing: -0.02em; }
-    input, select { background-color: #FFFFFF !important; color: #202938 !important; }
+    .font-mono-code { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    input, select { background-color: #FFFFFF !important; color: #1F2633 !important; }
+    input:focus, select:focus { outline: none; border-color: #101D35 !important; box-shadow: 0 0 0 1px #101D35; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      height: 68px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #243044;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-link:hover, .nav-link-active { color: #101D35; border-bottom-color: #D71920; }
+    .seg-tab {
+      position: relative;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #566275;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .seg-tab:hover { color: #101D35; }
+    .seg-tab-active { color: #101D35; border-bottom-color: #D71920; }
   </style>
 </head>
-<body class="bg-[#F4F6F8] text-[#202938] antialiased">
-  <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-[#E2E6EB] bg-white/95 backdrop-blur">
-    <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-      <div class="flex items-center gap-4 min-w-0">
+<body class="bg-[#F5F7FA] text-[#1F2633] antialiased">
+  <!-- Corporate Utility Bar -->
+  <div class="border-b border-[#0B1526] bg-[#0D1829] text-[11px] text-slate-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6">
+      <span>Cyber Automobiles Pvt. Ltd. &middot; Official Parts &amp; MRP List</span>
+      <a href="./index.html#dealer" class="font-semibold text-white hover:text-slate-200">Dealer Enquiry</a>
+    </div>
+  </div>
+
+  <!-- Primary Header -->
+  <header class="sticky top-0 z-30 border-b border-[#D5DAE2] bg-white">
+    <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div class="flex items-center gap-8">
         <a href="./index.html" aria-label="CAMPAUTO Home" class="shrink-0">
-          <img src="./images/campauto-logo.png" alt="CAMPAUTO Logo" class="h-9 w-auto object-contain sm:h-10" />
+          <img src="./images/campauto-logo.png" alt="CAMPAUTO" class="h-8 w-auto object-contain sm:h-9" />
         </a>
-        <a href="./index.html" class="hidden text-xs font-bold text-[#697586] hover:text-[#101D35] md:inline-block">&larr; Back to Home</a>
+        <nav class="hidden items-center gap-6 md:flex" aria-label="Catalogue navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./products.html" class="nav-link nav-link-active">Parts Catalogue</a>
+          <a href="#category-index" class="nav-link">Category Index</a>
+          <a href="./index.html#dealer" class="nav-link">Dealership</a>
+          <a href="./index.html#contact" class="nav-link">Contact</a>
+        </nav>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="toggleOrderDrawer()" class="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#101D35] bg-white px-3.5 text-xs font-bold text-[#101D35] hover:bg-[#101D35] hover:text-white transition-colors">
-          <span>Order Request</span>
-          <span id="header-badge" class="rounded-full bg-[#D71920] px-2 py-0.5 text-[11px] font-extrabold text-white">0</span>
+        <button type="button" onclick="toggleOrderDrawer()" class="inline-flex h-9 items-center gap-2 border border-[#101D35] bg-white px-3.5 text-xs font-semibold text-[#101D35] rounded-[2px] hover:bg-[#101D35] hover:text-white transition-colors">
+          <span>Order List</span>
+          <span id="header-badge" class="bg-[#D71920] px-1.5 py-0.5 text-[10px] font-bold text-white tabular">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="bg-[#101D35] text-white">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-      <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#F47B80]">Official Parts &amp; MRP List</p>
-      <h1 class="mt-2 font-heading text-3xl font-extrabold sm:text-4xl">CAMPAUTO Spare Parts</h1>
-      <p class="mt-2 max-w-2xl text-sm text-slate-300 sm:text-base">
-        Search and filter verified CAMPAUTO part numbers, descriptions, categories, and MRPs across two-wheeler, Bullet, KTM Duke, and four-wheeler segments.
-      </p>
-    </div>
-  </section>
-
-  <!-- KPI Strip -->
-  <section class="border-b border-[#E2E6EB] bg-white py-5">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <div class="rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] px-4 py-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#697586]">Total Listed Parts</p>
-          <p id="kpi-total" class="mt-1 font-heading text-2xl font-extrabold text-[#101D35]">&mdash;</p>
-        </div>
-        <div class="rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] px-4 py-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#697586]">Product Categories</p>
-          <p id="kpi-cats" class="mt-1 font-heading text-2xl font-extrabold text-[#101D35]">&mdash;</p>
-        </div>
-        <div class="rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] px-4 py-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#697586]">Two Wheeler Parts</p>
-          <p id="kpi-2w" class="mt-1 font-heading text-2xl font-extrabold text-[#101D35]">&mdash;</p>
-        </div>
-        <div class="rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] px-4 py-3">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#697586]">Four Wheeler Parts</p>
-          <p id="kpi-4w" class="mt-1 font-heading text-2xl font-extrabold text-[#101D35]">&mdash;</p>
-        </div>
-        <div class="col-span-2 rounded-lg border border-[#E2E6EB] bg-[#F4F6F8] px-4 py-3 sm:col-span-1">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#697586]">MRP Range</p>
-          <p id="kpi-mrp" class="mt-1 font-heading text-lg font-extrabold text-[#D71920] sm:text-xl">&mdash;</p>
-        </div>
+  <!-- Compact EPC Title Bar -->
+  <section class="border-b border-[#D5DAE2] bg-white">
+    <div class="mx-auto max-w-7xl px-4 pt-6 pb-4 sm:px-6">
+      <div class="text-[11px] font-medium text-[#566275]">
+        <a href="./index.html" class="hover:text-[#101D35]">Home</a>
+        <span class="mx-1.5">/</span>
+        <span class="text-[#101D35]">Parts Catalogue</span>
       </div>
+      <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="font-heading text-2xl font-extrabold text-[#101D35] sm:text-3xl">Official Parts &amp; MRP Catalogue</h1>
+          <p class="mt-1 text-sm text-[#566275]">Verified part numbers, descriptions, categories, and printed MRPs.</p>
+        </div>
+        <dl class="flex flex-wrap gap-x-6 gap-y-2 border-t border-[#EBEEF2] pt-3 text-xs sm:border-t-0 sm:pt-0">
+          <div><dt class="text-[#566275]">Total Parts</dt><dd id="kpi-total" class="font-heading text-base font-bold text-[#101D35] tabular">&mdash;</dd></div>
+          <div><dt class="text-[#566275]">Categories</dt><dd id="kpi-cats" class="font-heading text-base font-bold text-[#101D35] tabular">&mdash;</dd></div>
+          <div><dt class="text-[#566275]">2-Wheeler</dt><dd id="kpi-2w" class="font-heading text-base font-bold text-[#101D35] tabular">&mdash;</dd></div>
+          <div><dt class="text-[#566275]">4-Wheeler</dt><dd id="kpi-4w" class="font-heading text-base font-bold text-[#101D35] tabular">&mdash;</dd></div>
+          <div><dt class="text-[#566275]">MRP Range</dt><dd id="kpi-mrp" class="font-heading text-base font-bold text-[#D71920] tabular">&mdash;</dd></div>
+        </dl>
+      </div>
+    </div>
 
-      <div id="segment-tabs" class="mt-4 flex flex-wrap gap-2"></div>
+    <!-- Underline Segment Tabs -->
+    <div class="border-t border-[#EBEEF2]">
+      <div class="mx-auto flex max-w-7xl overflow-x-auto px-4 sm:px-6" id="segment-tabs"></div>
     </div>
   </section>
 
-  <!-- Main -->
-  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <aside class="space-y-4 lg:col-span-3">
-        <div class="rounded-lg border border-[#E2E6EB] bg-white p-4 sm:p-5 space-y-4">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[#101D35] flex items-center gap-2">
-            <span class="inline-block h-2 w-2 rounded-full bg-[#D71920]"></span>
-            Filter Parts List
-          </h2>
-          <div>
-            <label for="f-search" class="mb-1 block text-xs font-bold uppercase tracking-wider text-[#101D35]">Search Part No. or Model</label>
-            <input id="f-search" type="search" placeholder="e.g. CA15-KL-102, Activa, Shine..." class="w-full rounded-md border border-[#E2E6EB] px-3 py-2 text-sm focus:border-[#101D35] focus:outline-none" oninput="onFilterChange()" />
+      <!-- Filter Rail -->
+      <aside class="lg:col-span-3 space-y-4">
+        <div class="border border-[#D5DAE2] bg-white p-4 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#EBEEF2] pb-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#101D35]">Filter</h2>
+            <button type="button" onclick="clearAllFilters()" class="text-[11px] font-semibold text-[#D71920] hover:underline">Reset</button>
           </div>
+
           <div>
-            <label for="f-segment" class="mb-1 block text-xs font-bold uppercase tracking-wider text-[#101D35]">Vehicle Segment</label>
-            <select id="f-segment" class="w-full rounded-md border border-[#E2E6EB] px-3 py-2 text-sm focus:border-[#101D35] focus:outline-none" onchange="onSegmentSelect()">
+            <label for="f-search" class="mb-1 block text-xs font-semibold text-[#2C3545]">Part No. / Model / Keyword</label>
+            <input id="f-search" type="search" placeholder="CA15-KL-102, Activa, Shine" class="h-9 w-full border border-[#C9D0DC] rounded-[2px] px-2.5 text-sm" oninput="onFilterChange()" />
+          </div>
+
+          <div>
+            <label for="f-segment" class="mb-1 block text-xs font-semibold text-[#2C3545]">Vehicle Segment</label>
+            <select id="f-segment" class="h-9 w-full border border-[#C9D0DC] rounded-[2px] px-2 text-sm" onchange="onSegmentSelect()">
               <option value="">All Segments</option>
-              <option value="two-wheeler">Two Wheeler Parts</option>
-              <option value="bullet">Bullet / Royal Enfield Parts</option>
-              <option value="ktm">KTM Duke Parts</option>
-              <option value="four-wheeler">Four Wheeler Parts</option>
+              <option value="two-wheeler">Two Wheeler</option>
+              <option value="bullet">Bullet / Royal Enfield</option>
+              <option value="ktm">KTM Duke</option>
+              <option value="four-wheeler">Four Wheeler</option>
             </select>
           </div>
+
           <div>
-            <label for="f-category" class="mb-1 block text-xs font-bold uppercase tracking-wider text-[#101D35]">Part Category</label>
-            <select id="f-category" class="w-full rounded-md border border-[#E2E6EB] px-3 py-2 text-sm focus:border-[#101D35] focus:outline-none" onchange="onFilterChange()">
+            <label for="f-category" class="mb-1 block text-xs font-semibold text-[#2C3545]">Category</label>
+            <select id="f-category" class="h-9 w-full border border-[#C9D0DC] rounded-[2px] px-2 text-sm" onchange="onFilterChange()">
               <option value="">All Categories</option>
             </select>
           </div>
+
           <div>
-            <label for="f-sort" class="mb-1 block text-xs font-bold uppercase tracking-wider text-[#101D35]">Sort By</label>
-            <select id="f-sort" class="w-full rounded-md border border-[#E2E6EB] px-3 py-2 text-sm focus:border-[#101D35] focus:outline-none" onchange="onFilterChange()">
+            <label for="f-sort" class="mb-1 block text-xs font-semibold text-[#2C3545]">Sort Order</label>
+            <select id="f-sort" class="h-9 w-full border border-[#C9D0DC] rounded-[2px] px-2 text-sm" onchange="onFilterChange()">
               <option value="default">Catalogue Order</option>
               <option value="part-no">Part Number (A&ndash;Z)</option>
               <option value="name">Description (A&ndash;Z)</option>
@@ -115,88 +153,109 @@
               <option value="mrp-desc">MRP: High to Low</option>
             </select>
           </div>
-          <button type="button" onclick="clearAllFilters()" class="w-full rounded-md border border-[#E2E6EB] bg-[#F4F6F8] py-2 text-xs font-bold text-[#101D35] hover:bg-[#E2E6EB]">Clear Filters</button>
+
+          <div class="border-t border-[#EBEEF2] pt-3">
+            <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#566275]">Quick Model Search</p>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs">
+              <button type="button" onclick="quickSearch('Activa')" class="text-[#101D35] underline decoration-[#C9D0DC] hover:text-[#D71920]">Activa</button>
+              <button type="button" onclick="quickSearch('Splendor')" class="text-[#101D35] underline decoration-[#C9D0DC] hover:text-[#D71920]">Splendor</button>
+              <button type="button" onclick="quickSearch('Shine')" class="text-[#101D35] underline decoration-[#C9D0DC] hover:text-[#D71920]">Shine</button>
+              <button type="button" onclick="quickSearch('Pulsar')" class="text-[#101D35] underline decoration-[#C9D0DC] hover:text-[#D71920]">Pulsar</button>
+              <button type="button" onclick="quickSearch('Unicorn')" class="text-[#101D35] underline decoration-[#C9D0DC] hover:text-[#D71920]">Unicorn</button>
+              <button type="button" onclick="quickSearch('Jupiter')" class="text-[#101D35] underline decoration-[#C9D0DC] hover:text-[#D71920]">Jupiter</button>
+              <button type="button" onclick="quickSearch('Access')" class="text-[#101D35] underline decoration-[#C9D0DC] hover:text-[#D71920]">Access</button>
+              <button type="button" onclick="quickSearch('Bullet')" class="text-[#101D35] underline decoration-[#C9D0DC] hover:text-[#D71920]">Bullet</button>
+            </div>
+          </div>
         </div>
 
-        <div class="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
-          <p class="font-bold">Dealer Pricing Notice</p>
-          <p class="mt-1">Only official MRPs are displayed publicly. Wholesale dealer NET rates are excluded from this public repository and reserved for authorised dealers.</p>
+        <div class="border border-[#D5DAE2] bg-white p-4 text-xs leading-relaxed text-[#566275]">
+          <p class="font-semibold text-[#101D35]">Pricing Note</p>
+          <p class="mt-1">Listed values represent printed MRPs in INR. Dealer net rates are confidential and supplied only to authorised dealers upon enquiry.</p>
         </div>
       </aside>
 
-      <div class="space-y-6 lg:col-span-9">
-        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E6EB] bg-white px-4 py-3 text-sm">
-          <p id="results-meta" class="text-[#697586]">Loading official parts catalogue...</p>
-          <button type="button" id="clear-top-btn" onclick="clearAllFilters()" class="hidden text-xs font-bold text-[#D71920] hover:underline">Clear All Filters</button>
+      <!-- Catalogue Table Area -->
+      <div class="lg:col-span-9 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border border-[#D5DAE2] bg-white px-4 py-2.5 text-xs">
+          <p id="results-meta" class="text-[#566275]">Loading parts catalogue...</p>
+          <button type="button" id="clear-top-btn" onclick="clearAllFilters()" class="hidden font-semibold text-[#D71920] hover:underline">Clear Filters</button>
         </div>
 
-        <div id="table-wrap" class="hidden overflow-hidden rounded-lg border border-[#E2E6EB] bg-white md:block">
+        <!-- Desktop High-Density EPC Table -->
+        <div id="table-wrap" class="hidden border border-[#D5DAE2] bg-white md:block">
           <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-[#101D35] text-xs uppercase tracking-wider text-white">
+            <table class="w-full text-left text-xs">
+              <thead class="border-b border-[#D5DAE2] bg-[#101D35] text-[11px] uppercase tracking-wider text-white">
                 <tr>
-                  <th class="px-4 py-3 font-bold">Part No.</th>
-                  <th class="px-4 py-3 font-bold">Description</th>
-                  <th class="px-4 py-3 font-bold">Category</th>
-                  <th class="px-4 py-3 text-right font-bold">MRP (&#8377;)</th>
-                  <th class="px-4 py-3 text-right font-bold">Action</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Part No.</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Description</th>
+                  <th class="px-3.5 py-2.5 font-semibold">Category</th>
+                  <th class="px-3.5 py-2.5 text-right font-semibold">MRP (&#8377;)</th>
+                  <th class="px-3.5 py-2.5 text-right font-semibold">Order List</th>
                 </tr>
               </thead>
-              <tbody id="table-body" class="divide-y divide-[#E2E6EB]"></tbody>
+              <tbody id="table-body" class="divide-y divide-[#EBEEF2]"></tbody>
             </table>
           </div>
         </div>
 
-        <div id="mobile-cards" class="grid grid-cols-1 gap-3 md:hidden"></div>
+        <!-- Mobile List View -->
+        <div id="mobile-cards" class="divide-y divide-[#D5DAE2] border border-[#D5DAE2] bg-white md:hidden"></div>
 
-        <div id="empty-state" class="hidden rounded-lg border border-dashed border-[#E2E6EB] bg-white p-10 text-center">
-          <p class="font-heading text-lg font-bold text-[#101D35]">No parts match your current search</p>
-          <p class="mt-1 text-sm text-[#697586]">Try searching for Splendor, Activa, Shine, Pulsar, Bullet, KTM, or a part number.</p>
-          <button type="button" onclick="clearAllFilters()" class="mt-4 rounded-md bg-[#101D35] px-4 py-2 text-xs font-bold text-white hover:bg-[#D71920]">Clear Filters</button>
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden border border-[#D5DAE2] bg-white p-10 text-center">
+          <p class="font-heading text-base font-bold text-[#101D35]">No matching part numbers found</p>
+          <p class="mt-1 text-xs text-[#566275]">Adjust your keyword or clear the active category filter.</p>
+          <button type="button" onclick="clearAllFilters()" class="mt-4 h-9 bg-[#101D35] px-4 text-xs font-semibold text-white rounded-[2px] hover:bg-[#D71920]">Clear Filters</button>
         </div>
 
-        <nav id="pagination" class="flex flex-wrap items-center justify-center gap-2"></nav>
+        <!-- Pagination -->
+        <nav id="pagination" class="flex flex-wrap items-center justify-between gap-2 text-xs"></nav>
 
-        <section class="rounded-xl border border-[#E2E6EB] bg-white p-5 sm:p-6">
-          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#D71920]">Complete Category Directory</p>
-          <h2 id="cat-dir-title" class="mt-1 font-heading text-xl font-extrabold text-[#101D35]">Browse All Official Categories</h2>
-          <div id="cat-pills" class="mt-4 flex flex-wrap gap-2"></div>
+        <!-- Ruled Category Index -->
+        <section id="category-index" class="border border-[#D5DAE2] bg-white p-5 sm:p-6">
+          <div class="border-b border-[#D5DAE2] pb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="cat-dir-title" class="font-heading text-base font-bold text-[#101D35]">Category Index</h2>
+            <span class="text-[11px] text-[#566275]">Click any category to filter the table above</span>
+          </div>
+          <div id="cat-pills" class="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-3 text-xs"></div>
         </section>
       </div>
     </div>
   </main>
 
-  <!-- Order Request Drawer -->
+  <!-- Order Request Slide-Over Drawer -->
   <div id="order-drawer" class="fixed inset-0 z-50 hidden">
-    <div class="absolute inset-0 bg-black/40" onclick="toggleOrderDrawer()"></div>
-    <div class="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
-      <div class="flex items-center justify-between border-b border-[#E2E6EB] bg-[#101D35] px-5 py-4 text-white">
+    <div class="absolute inset-0 bg-[#0D1829]/50" onclick="toggleOrderDrawer()"></div>
+    <div class="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-[#D5DAE2] bg-white">
+      <div class="flex items-center justify-between border-b border-[#D5DAE2] bg-[#101D35] px-5 py-4 text-white">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#F47B80]">Dealer Enquiry List</p>
-          <h3 class="font-heading text-lg font-bold">Order Request (<span id="drawer-count">0</span>)</h3>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-300">Enquiry Builder</p>
+          <h3 class="font-heading text-base font-bold">Order Request (<span id="drawer-count">0</span> items)</h3>
         </div>
-        <button type="button" onclick="toggleOrderDrawer()" class="rounded-md border border-white/20 px-2.5 py-1 text-xs font-bold hover:bg-white/10">Close</button>
+        <button type="button" onclick="toggleOrderDrawer()" class="border border-white/30 px-2.5 py-1 text-xs font-semibold rounded-[2px] hover:bg-white/10">Close</button>
       </div>
-      <div id="drawer-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-      <div class="border-t border-[#E2E6EB] bg-[#F4F6F8] p-4 space-y-2">
-        <p class="text-[11px] text-[#697586]">Enquiry-only list stored in your browser. Click Copy List to send via email or WhatsApp once official contact details are published.</p>
+      <div id="drawer-items" class="flex-1 overflow-y-auto divide-y divide-[#EBEEF2]"></div>
+      <div class="border-t border-[#D5DAE2] bg-[#F5F7FA] p-4 space-y-2.5">
+        <p class="text-[11px] text-[#566275]">Order request quantities are saved locally. Copy this formatted list to share with Cyber Automobiles Pvt. Ltd.</p>
         <div class="flex gap-2">
-          <button type="button" onclick="clearOrder()" class="flex-1 rounded-md border border-[#E2E6EB] bg-white py-2 text-xs font-bold text-[#101D35] hover:bg-[#E2E6EB]">Clear List</button>
-          <button type="button" onclick="copyOrderList()" class="flex-1 rounded-md bg-[#D71920] py-2 text-xs font-bold text-white hover:bg-[#B31218]">Copy Order List</button>
+          <button type="button" onclick="clearOrder()" class="h-9 flex-1 border border-[#C9D0DC] bg-white text-xs font-semibold text-[#101D35] rounded-[2px] hover:bg-[#EBEEF2]">Clear</button>
+          <button type="button" onclick="copyOrderList()" class="h-9 flex-1 bg-[#D71920] text-xs font-semibold text-white rounded-[2px] hover:bg-[#B8141A]">Copy List</button>
         </div>
-        <p id="order-msg" class="hidden rounded-md border border-emerald-200 bg-emerald-50 p-2 text-xs font-semibold text-emerald-900"></p>
+        <p id="order-msg" class="hidden border border-[#C9D0DC] bg-white p-2 text-xs text-[#1F2633]"></p>
       </div>
     </div>
   </div>
 
-  <footer class="mt-10 bg-[#101D35] py-6 text-center text-xs text-slate-400">
-    &copy; <span id="yr"></span> CAMPAUTO &mdash; Cyber Automobiles Pvt. Ltd. &middot; <a href="./index.html" class="text-white hover:underline">Home</a>
+  <footer class="mt-8 border-t-[3px] border-[#D71920] bg-[#0D1829] py-6 text-center text-[11px] text-slate-400">
+    &copy; <span id="yr"></span> Cyber Automobiles Pvt. Ltd. &middot; CAMPAUTO &middot; <a href="./index.html" class="text-white hover:underline">Home</a>
   </footer>
 
   <script>
     document.getElementById("yr").textContent = new Date().getFullYear();
     const STORAGE_KEY = "campauto_gh_order_v1";
-    const PAGE_SIZE = 24;
+    const PAGE_SIZE = 25;
     let CATALOG = [];
     let CATEGORIES = [];
     let count2w = 0, count4w = 0, countBullet = 0, countKtm = 0, minMrp = Infinity, maxMrp = 0;
@@ -258,14 +317,14 @@
         if (prev) prev.count++;
         else catMap.set(it.categorySlug, { name: it.category, slug: it.categorySlug, count: 1, segment: it.segment });
       }
-      CATEGORIES = Array.from(catMap.values()).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+      CATEGORIES = Array.from(catMap.values()).sort((a, b) => a.name.localeCompare(b.name));
 
       document.getElementById("kpi-total").textContent = CATALOG.length.toLocaleString("en-IN");
       document.getElementById("kpi-cats").textContent = CATEGORIES.length;
       document.getElementById("kpi-2w").textContent = count2w.toLocaleString("en-IN");
       document.getElementById("kpi-4w").textContent = count4w;
-      document.getElementById("kpi-mrp").textContent = fmtMrp(minMrp) + " – " + fmtMrp(maxMrp);
-      document.getElementById("cat-dir-title").textContent = `Browse All ${CATEGORIES.length} Official Categories`;
+      document.getElementById("kpi-mrp").textContent = fmtMrp(minMrp) + "–" + fmtMrp(maxMrp);
+      document.getElementById("cat-dir-title").textContent = `Category Index (${CATEGORIES.length})`;
 
       document.getElementById("f-search").value = params.get("q") || "";
       document.getElementById("f-segment").value = state.segment;
@@ -301,9 +360,8 @@
       ];
       document.getElementById("segment-tabs").innerHTML = tabs.map(([label, val, cnt]) => {
         const active = state.segment === val;
-        return `<button type="button" onclick="pickSegment('${val}')" class="inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3.5 text-xs font-bold transition-colors ${active ? "border-[#101D35] bg-[#101D35] text-white" : "border-[#E2E6EB] bg-white text-[#202938] hover:border-[#101D35]"}">
-          <span>${label}</span>
-          <span class="rounded-full px-2 py-0.5 text-[10px] ${active ? "bg-white/20 text-white" : "bg-[#F4F6F8] text-[#697586]"}">${cnt.toLocaleString("en-IN")}</span>
+        return `<button type="button" onclick="pickSegment('${val}')" class="seg-tab ${active ? "seg-tab-active" : ""}">
+          ${label} <span class="ml-1 font-mono-code text-[11px] text-[#697586] tabular">${cnt.toLocaleString("en-IN")}</span>
         </button>`;
       }).join("");
     }
@@ -311,13 +369,23 @@
     function renderCategoryPills() {
       document.getElementById("cat-pills").innerHTML = CATEGORIES.map(c => {
         const active = state.category === c.slug;
-        return `<button type="button" onclick="pickCategory('${esc(c.slug)}')" class="inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors ${active ? "border-[#D71920] bg-[#D71920] text-white" : "border-[#E2E6EB] bg-[#F4F6F8] text-[#202938] hover:border-[#101D35] hover:bg-white"}">
-          <span>${esc(c.name)}</span>
-          <span class="text-[10px] ${active ? "text-white/80" : "text-[#697586]"}">${c.count}</span>
+        return `<button type="button" onclick="pickCategory('${esc(c.slug)}')" class="flex items-center justify-between border-b border-[#EBEEF2] py-1.5 text-left transition-colors ${active ? "font-bold text-[#D71920]" : "text-[#2C3545] hover:text-[#101D35]"}">
+          <span class="truncate pr-2">${esc(c.name)}</span>
+          <span class="font-mono-code text-[11px] text-[#697586] tabular">${c.count}</span>
         </button>`;
       }).join("");
     }
 
+    function quickSearch(term) {
+      document.getElementById("f-search").value = term;
+      state.q = term.toLowerCase();
+      state.segment = "";
+      state.category = "";
+      state.page = 1;
+      document.getElementById("f-segment").value = "";
+      populateCategoryDropdown();
+      render();
+    }
     function pickSegment(val) {
       state.segment = val; state.category = ""; state.page = 1;
       document.getElementById("f-segment").value = val;
@@ -327,7 +395,7 @@
       state.category = slug; state.segment = ""; state.page = 1;
       document.getElementById("f-segment").value = "";
       populateCategoryDropdown(); render();
-      window.scrollTo({ top: 240, behavior: "smooth" });
+      window.scrollTo({ top: 180, behavior: "smooth" });
     }
     function onSegmentSelect() {
       state.segment = document.getElementById("f-segment").value;
@@ -347,7 +415,7 @@
       document.getElementById("f-sort").value = "default";
       populateCategoryDropdown(); render();
     }
-    function goPage(p) { state.page = p; render(); window.scrollTo({ top: 240, behavior: "smooth" }); }
+    function goPage(p) { state.page = p; render(); window.scrollTo({ top: 180, behavior: "smooth" }); }
 
     function addToOrder(id) {
       const item = CATALOG.find(x => x.id === id);
@@ -357,12 +425,12 @@
       else state.order.push({ id: item.id, partNo: item.partNo, description: item.description, mrp: item.mrp, qty: 1 });
       saveOrder(); updateOrderUI();
       document.querySelectorAll(`[data-add="${id}"]`).forEach(b => {
-        b.innerHTML = "✓ Added";
+        b.textContent = "Added";
         b.classList.add("bg-[#101D35]", "text-white", "border-[#101D35]");
         setTimeout(() => {
-          b.innerHTML = "+ Add to Order";
+          b.textContent = "+ Add";
           b.classList.remove("bg-[#101D35]", "text-white", "border-[#101D35]");
-        }, 1200);
+        }, 1100);
       });
     }
     function toggleOrderDrawer() { document.getElementById("order-drawer").classList.toggle("hidden"); updateOrderUI(); }
@@ -381,9 +449,9 @@
     function copyOrderList() {
       const msg = document.getElementById("order-msg");
       if (state.order.length === 0) { msg.textContent = "Add at least one part first."; msg.classList.remove("hidden"); return; }
-      const text = "CAMPAUTO Order Request:\n" + state.order.map(o => `- ${o.partNo || "N/A"} | ${o.description} | Qty: ${o.qty}`).join("\n");
+      const text = "CAMPAUTO Order Request:\n" + state.order.map(o => `${o.partNo || "N/A"} | ${o.description} | Qty: ${o.qty}`).join("\n");
       if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
-      msg.textContent = `Copied ${state.order.length} item(s) to clipboard.`;
+      msg.textContent = `Copied ${state.order.length} line item(s) to clipboard.`;
       msg.classList.remove("hidden");
     }
     function updateOrderUI() {
@@ -392,20 +460,20 @@
       document.getElementById("drawer-count").textContent = state.order.length;
       const box = document.getElementById("drawer-items");
       if (state.order.length === 0) {
-        box.innerHTML = `<div class="rounded-lg border border-dashed border-[#E2E6EB] bg-[#F4F6F8] p-6 text-center text-sm text-[#697586]">Your order request list is empty.</div>`;
+        box.innerHTML = `<div class="p-8 text-center text-xs text-[#566275]">No parts added yet. Click <strong>+ Add</strong> on any row in the catalogue.</div>`;
         return;
       }
       box.innerHTML = state.order.map(o => `
-        <div class="rounded-lg border border-[#E2E6EB] p-3 flex items-start justify-between gap-2">
-          <div>
-            <p class="font-mono text-xs font-bold text-[#101D35]">${esc(o.partNo || "No Part No.")}</p>
-            <p class="text-xs font-semibold text-[#202938]">${esc(o.description)}</p>
-            <p class="text-[11px] text-[#697586]">MRP: ${esc(fmtMrp(o.mrp))}</p>
+        <div class="p-4 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-mono-code text-xs font-semibold text-[#101D35]">${esc(o.partNo || "No Part No.")}</p>
+            <p class="text-xs font-medium text-[#2C3545]">${esc(o.description)}</p>
+            <p class="mt-0.5 text-[11px] text-[#566275] tabular">MRP: ${esc(fmtMrp(o.mrp))}</p>
           </div>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="changeQty('${o.id}', -1)" class="h-7 w-7 rounded border border-[#E2E6EB] text-xs font-bold">-</button>
-            <span class="w-7 text-center text-xs font-bold">${o.qty}</span>
-            <button type="button" onclick="changeQty('${o.id}', 1)" class="h-7 w-7 rounded border border-[#E2E6EB] text-xs font-bold">+</button>
+          <div class="flex items-center border border-[#C9D0DC] rounded-[2px] shrink-0">
+            <button type="button" onclick="changeQty('${o.id}', -1)" class="h-7 w-7 text-xs font-bold hover:bg-[#F5F7FA]">&minus;</button>
+            <span class="w-7 text-center text-xs font-semibold tabular">${o.qty}</span>
+            <button type="button" onclick="changeQty('${o.id}', 1)" class="h-7 w-7 text-xs font-bold hover:bg-[#F5F7FA]">+</button>
           </div>
         </div>`).join("");
     }
@@ -438,46 +506,50 @@
 
       document.getElementById("clear-top-btn").classList.toggle("hidden", !(state.q || state.segment || state.category || state.sort !== "default"));
       const activeCatName = state.category ? (CATEGORIES.find(c => c.slug === state.category)?.name || state.category) : "";
-      document.getElementById("results-meta").innerHTML = total === 0 ? "Showing <strong>0</strong> parts"
-        : `Showing <strong class="text-[#101D35]">${start + 1}&ndash;${Math.min(total, start + PAGE_SIZE)}</strong> of <strong class="text-[#101D35]">${total.toLocaleString("en-IN")}</strong> parts${activeCatName ? ` in <strong class="text-[#101D35]">${esc(activeCatName)}</strong>` : ""}`;
+      document.getElementById("results-meta").innerHTML = total === 0
+        ? "0 matching items"
+        : `Showing <strong class="text-[#101D35] tabular">${start + 1}&ndash;${Math.min(total, start + PAGE_SIZE)}</strong> of <strong class="text-[#101D35] tabular">${total.toLocaleString("en-IN")}</strong> parts${activeCatName ? ` &middot; <strong class="text-[#101D35]">${esc(activeCatName)}</strong>` : ""}`;
 
       document.getElementById("empty-state").classList.toggle("hidden", slice.length > 0);
       document.getElementById("table-wrap").classList.toggle("hidden", slice.length === 0);
+
       document.getElementById("table-body").innerHTML = slice.map(it => `
-        <tr class="hover:bg-[#F4F6F8]">
-          <td class="whitespace-nowrap px-4 py-3 font-mono text-xs font-bold text-[#101D35]">${esc(it.partNo || "—")}</td>
-          <td class="px-4 py-3">
-            <p class="font-semibold text-[#202938]">${esc(it.description)}</p>
-            <p class="mt-0.5 text-[11px] font-medium uppercase tracking-wide text-[#697586]">${it.segment === "four-wheeler" ? "Four Wheeler" : "Two Wheeler"}</p>
+        <tr class="even:bg-[#FAFBFD] hover:bg-[#F0F3F8] transition-colors">
+          <td class="whitespace-nowrap px-3.5 py-2.5 font-mono-code font-semibold text-[#101D35]">${esc(it.partNo || "—")}</td>
+          <td class="px-3.5 py-2.5 font-medium text-[#1F2633]">${esc(it.description)}</td>
+          <td class="px-3.5 py-2.5">
+            <button type="button" onclick="pickCategory('${esc(it.categorySlug)}')" class="text-left text-[#566275] hover:text-[#101D35] hover:underline">${esc(it.category)}</button>
           </td>
-          <td class="px-4 py-3">
-            <button type="button" onclick="pickCategory('${esc(it.categorySlug)}')" class="inline-flex items-center rounded-full border border-[#101D35]/20 bg-[#101D35]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#101D35] hover:bg-[#101D35] hover:text-white">${esc(it.category)}</button>
-          </td>
-          <td class="whitespace-nowrap px-4 py-3 text-right font-heading text-sm font-extrabold text-[#101D35]">${esc(fmtMrp(it.mrp))}</td>
-          <td class="whitespace-nowrap px-4 py-3 text-right">
-            <button type="button" data-add="${it.id}" onclick="addToOrder('${it.id}')" class="rounded-md border border-[#E2E6EB] bg-white px-3 py-1.5 text-xs font-bold text-[#101D35] hover:border-[#101D35]">+ Add to Order</button>
+          <td class="whitespace-nowrap px-3.5 py-2.5 text-right font-mono-code font-semibold text-[#101D35] tabular">${esc(fmtMrp(it.mrp))}</td>
+          <td class="whitespace-nowrap px-3.5 py-2.5 text-right">
+            <button type="button" data-add="${it.id}" onclick="addToOrder('${it.id}')" class="border border-[#C9D0DC] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#101D35] rounded-[2px] hover:border-[#101D35] transition-colors">+ Add</button>
           </td>
         </tr>`).join("");
 
       document.getElementById("mobile-cards").innerHTML = slice.map(it => `
-        <article class="rounded-lg border border-[#E2E6EB] bg-white p-4">
+        <article class="p-3.5">
           <div class="flex items-start justify-between gap-2">
-            <span class="font-mono text-xs font-bold text-[#101D35]">${esc(it.partNo || "No Part No.")}</span>
-            <span class="font-heading text-base font-extrabold text-[#D71920]">${esc(fmtMrp(it.mrp))}</span>
+            <span class="font-mono-code text-xs font-semibold text-[#101D35]">${esc(it.partNo || "—")}</span>
+            <span class="font-mono-code text-xs font-semibold text-[#101D35] tabular">${esc(fmtMrp(it.mrp))}</span>
           </div>
-          <h3 class="mt-1 text-sm font-bold text-[#202938]">${esc(it.description)}</h3>
-          <div class="mt-2 flex flex-wrap gap-1.5">
-            <button type="button" onclick="pickCategory('${esc(it.categorySlug)}')" class="rounded-full border border-[#101D35]/20 bg-[#101D35]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#101D35]">${esc(it.category)}</button>
-            <span class="rounded-full border border-[#E2E6EB] bg-[#F4F6F8] px-2.5 py-0.5 text-[11px] font-semibold text-[#202938]">${it.segment === "four-wheeler" ? "Four Wheeler" : "Two Wheeler"}</span>
+          <p class="mt-1 text-xs font-medium text-[#1F2633]">${esc(it.description)}</p>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <button type="button" onclick="pickCategory('${esc(it.categorySlug)}')" class="text-[11px] text-[#566275] underline">${esc(it.category)}</button>
+            <button type="button" data-add="${it.id}" onclick="addToOrder('${it.id}')" class="border border-[#C9D0DC] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#101D35] rounded-[2px]">+ Add</button>
           </div>
-          <button type="button" data-add="${it.id}" onclick="addToOrder('${it.id}')" class="mt-3 w-full rounded-md border border-[#E2E6EB] bg-white py-2 text-xs font-bold text-[#101D35] hover:border-[#101D35]">+ Add to Order</button>
         </article>`).join("");
 
-      let pgHtml = "";
+      let pgHtml = `<span class="text-[#566275] tabular">Page <strong class="text-[#101D35]">${state.page}</strong> of <strong class="text-[#101D35]">${totalPages}</strong></span>`;
       if (totalPages > 1) {
-        if (state.page > 1) pgHtml += `<button type="button" onclick="goPage(${state.page - 1})" class="rounded-md border border-[#E2E6EB] bg-white px-3 py-2 text-xs font-bold text-[#101D35] hover:border-[#101D35]">&larr; Prev</button>`;
-        pgHtml += `<span class="rounded-md border border-[#E2E6EB] bg-white px-4 py-2 text-xs font-bold text-[#101D35]">Page ${state.page} of ${totalPages}</span>`;
-        if (state.page < totalPages) pgHtml += `<button type="button" onclick="goPage(${state.page + 1})" class="rounded-md border border-[#E2E6EB] bg-white px-3 py-2 text-xs font-bold text-[#101D35] hover:border-[#101D35]">Next &rarr;</button>`;
+        let btns = "";
+        if (state.page > 1) btns += `<button type="button" onclick="goPage(${state.page - 1})" class="border border-[#C9D0DC] bg-white px-3 py-1.5 font-semibold text-[#101D35] rounded-[2px] hover:border-[#101D35]">Previous</button>`;
+        const pages = [];
+        for (let p = Math.max(1, state.page - 2); p <= Math.min(totalPages, state.page + 2); p++) pages.push(p);
+        for (const p of pages) {
+          btns += `<button type="button" onclick="goPage(${p})" class="border px-3 py-1.5 font-semibold rounded-[2px] tabular ${p === state.page ? "border-[#101D35] bg-[#101D35] text-white" : "border-[#C9D0DC] bg-white text-[#101D35] hover:border-[#101D35]"}">${p}</button>`;
+        }
+        if (state.page < totalPages) btns += `<button type="button" onclick="goPage(${state.page + 1})" class="border border-[#C9D0DC] bg-white px-3 py-1.5 font-semibold text-[#101D35] rounded-[2px] hover:border-[#101D35]">Next</button>`;
+        pgHtml += `<div class="flex flex-wrap gap-1.5">${btns}</div>`;
       }
       document.getElementById("pagination").innerHTML = pgHtml;
     }
