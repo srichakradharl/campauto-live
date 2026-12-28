@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infrastructure &amp; Distribution Network | CAMPAUTO</title>
+  <meta name="description" content="Explore CAMPAUTO's Warehouse Network, 6,000+ Dealer Network, Logistics Fleet, 60+ Marketing Team, and verified Hyderabad hub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; color: #1F2633; background: #FFFFFF; }
+    .font-heading { font-family: "Manrope", "Inter", system-ui, sans-serif; letter-spacing: -0.02em; }
+    .font-mono-code { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      height: 68px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #243044;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover, .nav-link-active { color: #101D35; border-bottom-color: #D71920; }
+    .section-tab {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #566275;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .section-tab:hover { color: #101D35; border-bottom-color: #D71920; }
+    .placeholder-frame {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #F5F7FA,
+        #F5F7FA 10px,
+        #EDF0F5 10px,
+        #EDF0F5 20px
+      );
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1F2633] antialiased">
+  <!-- Corporate Utility Bar -->
+  <div class="border-b border-[#0B1526] bg-[#0D1829] text-[11px] text-slate-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="font-semibold text-white">Cyber Automobiles Pvt. Ltd.</span>
+        <span class="hidden text-slate-500 sm:inline">|</span>
+        <span class="hidden sm:inline">Automotive Spare Parts Distribution &middot; South India</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="./products.html" class="hover:text-white transition-colors">Parts Catalogue</a>
+        <a href="./index.html#dealer" class="font-semibold text-white hover:text-slate-200 transition-colors">Dealer Enquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Header -->
+  <header class="sticky top-0 z-40 border-b border-[#D5DAE2] bg-white">
+    <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <a href="./index.html" class="flex items-center shrink-0" aria-label="CAMPAUTO Home">
+        <img src="./images/campauto-logo.png" alt="CAMPAUTO" class="h-8 w-auto object-contain sm:h-9" />
+      </a>
+
+      <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./index.html#about" class="nav-link">Company</a>
+        <a href="./products.html" class="nav-link">Products</a>
+        <a href="./quality.html" class="nav-link">Quality</a>
+        <a href="./infrastructure.html" class="nav-link nav-link-active">Infrastructure</a>
+        <a href="./index.html#dealer" class="nav-link">Dealership</a>
+        <a href="./index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="./products.html" class="hidden sm:inline-flex h-9 items-center border border-[#C9D0DC] bg-white px-3.5 text-xs font-semibold text-[#101D35] rounded-[2px] hover:border-[#101D35] transition-colors">
+          Order List (<span id="hdr-order-count">0</span>)
+        </a>
+        <a href="./index.html#dealer" class="inline-flex h-9 items-center bg-[#D71920] px-4 text-xs font-semibold text-white rounded-[2px] hover:bg-[#B8141A] transition-colors">
+          Become a Dealer
+        </a>
+        <button type="button" id="mobile-toggle" onclick="toggleMobileMenu()" class="inline-flex h-9 w-9 items-center justify-center border border-[#C9D0DC] rounded-[2px] text-[#101D35] lg:hidden" aria-label="Menu" aria-expanded="false">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-[#D5DAE2] bg-white lg:hidden">
+      <div class="divide-y divide-[#EBEEF2] px-4 text-sm font-medium text-[#101D35]">
+        <a href="./index.html" class="block py-3">Home</a>
+        <a href="./index.html#about" class="block py-3">Company &amp; Legacy</a>
+        <a href="./products.html" class="block py-3">Products &amp; MRP Catalogue</a>
+        <a href="./quality.html" class="block py-3">Quality</a>
+        <a href="./infrastructure.html" class="block py-3 font-semibold text-[#D71920]">Infrastructure</a>
+        <a href="./index.html#dealer" class="block py-3">Become a Dealer</a>
+        <a href="./index.html#contact" class="block py-3">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="border-b border-[#D5DAE2] bg-[#101D35] text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+      <div class="text-[11px] font-medium text-slate-300">
+        <a href="./index.html" class="hover:text-white">Home</a>
+        <span class="mx-1.5 text-slate-500">/</span>
+        <span class="text-white">Infrastructure</span>
+      </div>
+      <div class="mt-3 max-w-3xl border-l-4 border-[#D71920] pl-5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">Cyber Automobiles Pvt. Ltd. Operations</p>
+        <h1 class="mt-2 font-heading text-3xl font-extrabold text-white sm:text-4xl">Infrastructure &amp; Distribution Network</h1>
+        <p class="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
+          Regional warehousing, 6,000+ active dealers, a dedicated transport fleet, and 60+ field marketing professionals supporting dependable automotive spare parts supply across South India.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section Tabs -->
+    <div class="border-t border-white/15 bg-white text-[#1F2633]">
+      <div class="mx-auto flex max-w-7xl overflow-x-auto px-4 sm:px-6">
+        <a href="#warehouses" class="section-tab">1. Warehouse Network</a>
+        <a href="#dealers" class="section-tab">2. Dealer Network</a>
+        <a href="#logistics" class="section-tab">3. Logistics Fleet</a>
+        <a href="#marketing" class="section-tab">4. Marketing Team</a>
+        <a href="#locations" class="section-tab">5. Distribution Hubs &amp; Map</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Development Media Notice Bar -->
+  <div class="border-b border-amber-300 bg-amber-50">
+    <div class="mx-auto max-w-7xl px-4 py-2.5 sm:px-6 text-xs text-amber-950">
+      <strong class="font-semibold">Development Media Notice:</strong> Genuine company photographs are pending supply. Reference visuals and dashed slots below are clearly marked as <span class="font-mono-code font-semibold">DEV IMAGE PLACEHOLDER</span> and must be replaced with approved company photography before production launch.
+    </div>
+  </div>
+
+  <!-- Section 1: Warehouse Network -->
+  <section id="warehouses" class="border-b border-[#D5DAE2] bg-white py-16 sm:py-20 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 items-end border-b border-[#D5DAE2] pb-6">
+        <div class="lg:col-span-8">
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Section 01</p>
+          <h2 class="mt-1 font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Warehouse Network</h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#566275]">
+            Strategic warehousing anchors stock availability across high-demand two-wheeler and four-wheeler categories. Warehouse floor space is maintained as a configurable business figure pending official confirmation.
+          </p>
+        </div>
+        <div class="lg:col-span-4 lg:text-right">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#566275]">Warehouse Area</p>
+          <p class="font-heading text-lg font-bold text-[#101D35]">Pending Confirmation</p>
+        </div>
+      </div>
+
+      <!-- Responsive Gallery (Click Reference Images to Enlarge) -->
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <figure class="border border-dashed border-[#9AA5B8] bg-white p-2.5">
+          <button type="button" onclick="openLightbox('./images/hero-warehouse.jpg', 'Reference Visual — Replace with actual CAMPAUTO main warehouse photograph')" class="group relative block w-full overflow-hidden border border-[#D5DAE2] text-left">
+            <img src="./images/hero-warehouse.jpg" alt="Reference warehouse photograph (placeholder)" class="aspect-[4/3] w-full object-cover" />
+            <span class="absolute left-2 top-2 font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">
+              Dev Placeholder
+            </span>
+          </button>
+          <figcaption class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Reference visual &mdash; click to enlarge</span>
+            <span class="font-mono-code">warehouse-01</span>
+          </figcaption>
+        </figure>
+
+        <figure class="border border-dashed border-[#9AA5B8] bg-white p-2.5">
+          <button type="button" onclick="openLightbox('./images/about-distribution.jpg', 'Reference Visual — Replace with actual CAMPAUTO racking & dispatch photograph')" class="group relative block w-full overflow-hidden border border-[#D5DAE2] text-left">
+            <img src="./images/about-distribution.jpg" alt="Reference stock handling photograph (placeholder)" class="aspect-[4/3] w-full object-cover" />
+            <span class="absolute left-2 top-2 font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">
+              Dev Placeholder
+            </span>
+          </button>
+          <figcaption class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Reference visual &mdash; click to enlarge</span>
+            <span class="font-mono-code">warehouse-02</span>
+          </figcaption>
+        </figure>
+
+        <figure class="border border-dashed border-[#9AA5B8] bg-white p-2.5 sm:col-span-2 lg:col-span-1">
+          <div class="placeholder-frame flex aspect-[4/3] flex-col items-center justify-center border border-[#D5DAE2] p-5 text-center">
+            <span class="font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">
+              Dev Placeholder
+            </span>
+            <p class="mt-2.5 text-sm font-bold text-[#101D35]">Dispatch Bay / Inventory Photo</p>
+            <p class="mt-1 text-xs text-[#566275]">Replace with genuine company warehouse interior photo before launch.</p>
+          </div>
+          <figcaption class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Awaiting company upload</span>
+            <span class="font-mono-code">warehouse-03</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Dealer Network -->
+  <section id="dealers" class="border-b border-[#D5DAE2] bg-[#F5F7FA] py-16 sm:py-20 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Section 02</p>
+          <h2 class="mt-1 font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Dealer Network</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#566275]">
+            Cyber Automobiles Pvt. Ltd. serves more than 6,000 active dealers across South India — supplying counters, retailers, and automotive workshops with reliable spare parts availability.
+          </p>
+        </div>
+
+        <div class="border border-[#D5DAE2] bg-white divide-y divide-[#EBEEF2]">
+          <div class="flex items-baseline justify-between px-5 py-3.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#566275]">Active Dealers</span>
+            <span class="font-heading text-2xl font-extrabold text-[#101D35] tabular">6,000+</span>
+          </div>
+          <div class="flex items-baseline justify-between px-5 py-3.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#566275]">Primary Market</span>
+            <span class="text-sm font-semibold text-[#101D35]">South India</span>
+          </div>
+          <div class="flex items-baseline justify-between px-5 py-3.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#566275]">Distribution History</span>
+            <span class="text-sm font-semibold text-[#101D35] tabular">30+ Years</span>
+          </div>
+        </div>
+
+        <a href="./index.html#dealer" class="inline-flex h-10 items-center bg-[#D71920] px-5 text-xs font-semibold text-white rounded-[2px] hover:bg-[#B8141A] transition-colors">
+          Apply for Dealership
+        </a>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="border border-dashed border-[#9AA5B8] bg-white p-2.5">
+          <div class="placeholder-frame flex aspect-[4/3] flex-col items-center justify-center border border-[#D5DAE2] p-5 text-center">
+            <span class="font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">Dev Placeholder</span>
+            <p class="mt-2.5 text-sm font-bold text-[#101D35]">Dealer Meet / Partner Event</p>
+            <p class="mt-1 text-xs text-[#566275]">Replace with genuine CAMPAUTO dealer meet or counter photo.</p>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Awaiting company photo</span>
+            <span class="font-mono-code">dealer-01</span>
+          </div>
+        </div>
+
+        <div class="border border-dashed border-[#9AA5B8] bg-white p-2.5">
+          <div class="placeholder-frame flex aspect-[4/3] flex-col items-center justify-center border border-[#D5DAE2] p-5 text-center">
+            <span class="font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">Dev Placeholder</span>
+            <p class="mt-2.5 text-sm font-bold text-[#101D35]">Retail Display / Signage</p>
+            <p class="mt-1 text-xs text-[#566275]">Replace with genuine authorised dealer branding photo.</p>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Awaiting company photo</span>
+            <span class="font-mono-code">dealer-02</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Logistics Fleet -->
+  <section id="logistics" class="border-b border-[#D5DAE2] bg-white py-16 sm:py-20 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-7 grid grid-cols-1 gap-5 sm:grid-cols-2 order-2 lg:order-1">
+        <div class="border border-dashed border-[#9AA5B8] bg-white p-2.5">
+          <div class="placeholder-frame flex aspect-[4/3] flex-col items-center justify-center border border-[#D5DAE2] p-5 text-center">
+            <span class="font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">Dev Placeholder</span>
+            <p class="mt-2.5 text-sm font-bold text-[#101D35]">Transport Fleet Exterior</p>
+            <p class="mt-1 text-xs text-[#566275]">Replace with genuine company delivery vehicles photo.</p>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Awaiting company photo</span>
+            <span class="font-mono-code">fleet-01</span>
+          </div>
+        </div>
+
+        <div class="border border-dashed border-[#9AA5B8] bg-white p-2.5">
+          <div class="placeholder-frame flex aspect-[4/3] flex-col items-center justify-center border border-[#D5DAE2] p-5 text-center">
+            <span class="font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">Dev Placeholder</span>
+            <p class="mt-2.5 text-sm font-bold text-[#101D35]">Loading &amp; Dispatch Operations</p>
+            <p class="mt-1 text-xs text-[#566275]">Replace with genuine dispatch loading photo.</p>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Awaiting company photo</span>
+            <span class="font-mono-code">fleet-02</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-4 order-1 lg:order-2">
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Section 03</p>
+        <h2 class="font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Logistics Fleet</h2>
+        <p class="text-sm leading-relaxed text-[#566275]">
+          Dedicated transport operations support consistent order fulfilment across regional dealer routes without compromising component packaging integrity.
+        </p>
+        <div class="border-y border-[#D5DAE2] divide-y divide-[#EBEEF2] text-sm">
+          <div class="py-3 text-[#2C3545]">Dedicated transport fleet operations</div>
+          <div class="py-3 text-[#2C3545]">Scheduled replenishment across South India dealer routes</div>
+          <div class="py-3 text-[#2C3545]">Vehicle count and route details pending confirmation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Marketing Team -->
+  <section id="marketing" class="border-b border-[#D5DAE2] bg-[#F5F7FA] py-16 sm:py-20 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-5 space-y-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Section 04</p>
+          <h2 class="mt-1 font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Marketing Team</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#566275]">
+            A dedicated field team of more than 60 marketing professionals works closely with dealers and mechanics to support product onboarding, order follow-up, and continuous quality feedback.
+          </p>
+        </div>
+
+        <div class="border border-[#D5DAE2] bg-white divide-y divide-[#EBEEF2]">
+          <div class="flex items-baseline justify-between px-5 py-3.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#566275]">Marketing Professionals</span>
+            <span class="font-heading text-2xl font-extrabold text-[#101D35] tabular">60+</span>
+          </div>
+          <div class="flex items-baseline justify-between px-5 py-3.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#566275]">Total Organisation Strength</span>
+            <span class="font-heading text-2xl font-extrabold text-[#101D35] tabular">400+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="border border-dashed border-[#9AA5B8] bg-white p-2.5">
+          <div class="placeholder-frame flex aspect-[4/3] flex-col items-center justify-center border border-[#D5DAE2] p-5 text-center">
+            <span class="font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">Dev Placeholder</span>
+            <p class="mt-2.5 text-sm font-bold text-[#101D35]">Field Sales &amp; Marketing Team</p>
+            <p class="mt-1 text-xs text-[#566275]">Replace with genuine team photograph before production launch.</p>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Awaiting company photo</span>
+            <span class="font-mono-code">team-01</span>
+          </div>
+        </div>
+
+        <div class="border border-dashed border-[#9AA5B8] bg-white p-2.5">
+          <div class="placeholder-frame flex aspect-[4/3] flex-col items-center justify-center border border-[#D5DAE2] p-5 text-center">
+            <span class="font-mono-code border border-[#D71920] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D71920]">Dev Placeholder</span>
+            <p class="mt-2.5 text-sm font-bold text-[#101D35]">Dealer Support &amp; Workshops</p>
+            <p class="mt-1 text-xs text-[#566275]">Replace with genuine field visit / counter interaction photo.</p>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-[#566275]">
+            <span>Awaiting company photo</span>
+            <span class="font-mono-code">team-02</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Verified Distribution Hubs & Map Integration -->
+  <section id="locations" class="bg-white py-16 sm:py-20 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-8">
+      <div class="border-b border-[#D5DAE2] pb-5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Distribution Hubs</p>
+        <h2 class="mt-1 font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Verified Locations &amp; Regional Map</h2>
+        <p class="mt-2 text-sm text-[#566275]">Only verified geographic locations are displayed. Exact street addresses and branch hubs will be added once confirmed.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="border border-[#D5DAE2] bg-[#FAFBFD] p-5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-[11px] font-semibold uppercase text-[#D71920]">Primary Hub</span>
+              <span class="border border-[#C9D0DC] bg-white px-2 py-0.5 text-[10px] font-semibold uppercase text-[#101D35]">Verified City</span>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-[#101D35]">Hyderabad, Telangana</h3>
+            <p class="text-sm text-[#566275]">
+              Founding origin of Cyber Automobiles Pvt. Ltd. and primary distribution base serving South India.
+            </p>
+            <p class="border-t border-[#EBEEF2] pt-2.5 text-xs text-[#566275]">
+              <strong class="text-[#101D35]">Street Address &amp; Phone:</strong> Pending official confirmation.
+            </p>
+            <div class="pt-1">
+              <a href="https://www.google.com/maps/search/?api=1&query=Hyderabad,Telangana" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-[#D71920] hover:underline">
+                Open Hyderabad in Google Maps &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="border border-dashed border-[#9AA5B8] bg-white p-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#101D35]">Additional Branch Hubs</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#566275]">
+              No additional branch warehouse cities or street addresses are published yet. Confirmed regional hubs across South India will be listed here once supplied by management.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Map Integration (City-Level OpenStreetMap Embed — no fake street pin) -->
+        <div class="lg:col-span-7">
+          <div class="border border-[#D5DAE2] bg-[#F5F7FA]">
+            <iframe
+              title="Map showing Hyderabad, Telangana — Founding Origin of Cyber Automobiles Pvt. Ltd."
+              src="https://www.openstreetmap.org/export/embed.html?bbox=78.22%2C17.24%2C78.74%2C17.56&layer=mapnik"
+              class="h-[340px] w-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#D5DAE2] bg-white px-4 py-2.5 text-[11px] text-[#566275]">
+              <span>City-level regional view: <strong class="text-[#101D35]">Hyderabad, Telangana</strong> (exact facility pin added once address is confirmed)</span>
+              <a href="https://www.openstreetmap.org/#map=11/17.3850/78.4867" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#101D35] hover:underline">Larger map</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Reference Gallery Images -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0D1829]/85 p-4" onclick="closeLightbox()">
+    <div class="relative max-w-4xl w-full bg-white border border-[#D5DAE2] p-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-[#EBEEF2] pb-2 mb-2">
+        <p id="lightbox-cap" class="text-xs font-semibold text-[#101D35]"></p>
+        <button type="button" onclick="closeLightbox()" class="border border-[#C9D0DC] px-2.5 py-1 text-xs font-semibold text-[#101D35] hover:bg-[#F5F7FA]">Close</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Gallery preview" class="max-h-[75vh] w-full object-contain bg-[#F5F7FA]" />
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t-[3px] border-[#D71920] bg-[#0D1829] text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <img src="./images/campauto-logo-light.png" alt="CAMPAUTO" class="h-8 w-auto object-contain" />
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          Flagship spare parts brand of Cyber Automobiles Pvt. Ltd., serving automotive dealers across South India for over 30 years.
+        </p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="mb-3 font-bold uppercase tracking-wider text-white">Company</p>
+        <p><a href="./index.html#about" class="hover:text-white">About &amp; Legacy</a></p>
+        <p><a href="./quality.html" class="hover:text-white">Quality</a></p>
+        <p><a href="./infrastructure.html" class="text-white font-semibold">Infrastructure</a></p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="mb-3 font-bold uppercase tracking-wider text-white">Products</p>
+        <p><a href="./products.html?segment=two-wheeler" class="hover:text-white">Two Wheeler Parts</a></p>
+        <p><a href="./products.html?segment=four-wheeler" class="hover:text-white">Four Wheeler Parts</a></p>
+        <p><a href="./products.html" class="hover:text-white">Official MRP Catalogue</a></p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="mb-3 font-bold uppercase tracking-wider text-white">Dealers</p>
+        <p><a href="./index.html#dealer" class="hover:text-white">Become a Dealer</a></p>
+        <p><a href="./products.html" class="hover:text-white">Order Request List</a></p>
+        <p><a href="./index.html#contact" class="hover:text-white">Contact</a></p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-[11px] text-slate-400">
+      &copy; <span id="yr"></span> Cyber Automobiles Pvt. Ltd. &middot; CAMPAUTO. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    function toggleMobileMenu() {
+      const m = document.getElementById("mobile-menu");
+      m.classList.toggle("hidden");
+      document.getElementById("mobile-toggle").setAttribute("aria-expanded", String(!m.classList.contains("hidden")));
+    }
+    function openLightbox(src, caption) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-cap").textContent = caption;
+      const lb = document.getElementById("lightbox");
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+    function closeLightbox() {
+      const lb = document.getElementById("lightbox");
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+    try {
+      const saved = JSON.parse(localStorage.getItem("campauto_gh_order_v1") || "[]");
+      if (Array.isArray(saved)) {
+        document.getElementById("hdr-order-count").textContent = saved.reduce((s, x) => s + (x.qty || 0), 0);
+      }
+    } catch {}
+  </script>
+</body>
+</html>

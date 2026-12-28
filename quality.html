@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality | CAMPAUTO — Cyber Automobiles Pvt. Ltd.</title>
+  <meta name="description" content="CAMPAUTO quality standards, manufacturing partners sourcing approach, and testing & inspection procedures from Cyber Automobiles Pvt. Ltd." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; color: #1F2633; background: #FFFFFF; }
+    .font-heading { font-family: "Manrope", "Inter", system-ui, sans-serif; letter-spacing: -0.02em; }
+    .font-mono-code { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      height: 68px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #243044;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover, .nav-link-active { color: #101D35; border-bottom-color: #D71920; }
+    .section-tab {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #566275;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .section-tab:hover { color: #101D35; border-bottom-color: #D71920; }
+    .placeholder-frame {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #F5F7FA,
+        #F5F7FA 10px,
+        #EDF0F5 10px,
+        #EDF0F5 20px
+      );
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1F2633] antialiased">
+  <!-- Corporate Utility Bar -->
+  <div class="border-b border-[#0B1526] bg-[#0D1829] text-[11px] text-slate-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 sm:px-6">
+      <div class="flex items-center gap-3">
+        <span class="font-semibold text-white">Cyber Automobiles Pvt. Ltd.</span>
+        <span class="hidden text-slate-500 sm:inline">|</span>
+        <span class="hidden sm:inline">Automotive Spare Parts Distribution &middot; South India</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="./products.html" class="hover:text-white transition-colors">Parts Catalogue</a>
+        <a href="./index.html#dealer" class="font-semibold text-white hover:text-slate-200 transition-colors">Dealer Enquiry</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Header -->
+  <header class="sticky top-0 z-40 border-b border-[#D5DAE2] bg-white">
+    <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <a href="./index.html" class="flex items-center shrink-0" aria-label="CAMPAUTO Home">
+        <img src="./images/campauto-logo.png" alt="CAMPAUTO" class="h-8 w-auto object-contain sm:h-9" />
+      </a>
+
+      <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <a href="./index.html" class="nav-link">Home</a>
+        <a href="./index.html#about" class="nav-link">Company</a>
+        <a href="./products.html" class="nav-link">Products</a>
+        <a href="./quality.html" class="nav-link nav-link-active">Quality</a>
+        <a href="./infrastructure.html" class="nav-link">Infrastructure</a>
+        <a href="./index.html#dealer" class="nav-link">Dealership</a>
+        <a href="./index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="./products.html" class="hidden sm:inline-flex h-9 items-center border border-[#C9D0DC] bg-white px-3.5 text-xs font-semibold text-[#101D35] rounded-[2px] hover:border-[#101D35] transition-colors">
+          Order List (<span id="hdr-order-count">0</span>)
+        </a>
+        <a href="./index.html#dealer" class="inline-flex h-9 items-center bg-[#D71920] px-4 text-xs font-semibold text-white rounded-[2px] hover:bg-[#B8141A] transition-colors">
+          Become a Dealer
+        </a>
+        <button type="button" id="mobile-toggle" onclick="toggleMobileMenu()" class="inline-flex h-9 w-9 items-center justify-center border border-[#C9D0DC] rounded-[2px] text-[#101D35] lg:hidden" aria-label="Menu" aria-expanded="false">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-[#D5DAE2] bg-white lg:hidden">
+      <div class="divide-y divide-[#EBEEF2] px-4 text-sm font-medium text-[#101D35]">
+        <a href="./index.html" class="block py-3">Home</a>
+        <a href="./index.html#about" class="block py-3">Company &amp; Legacy</a>
+        <a href="./products.html" class="block py-3">Products &amp; MRP Catalogue</a>
+        <a href="./quality.html" class="block py-3 font-semibold text-[#D71920]">Quality</a>
+        <a href="./infrastructure.html" class="block py-3">Infrastructure</a>
+        <a href="./index.html#dealer" class="block py-3">Become a Dealer</a>
+        <a href="./index.html#contact" class="block py-3">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="border-b border-[#D5DAE2] bg-[#101D35] text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+      <div class="text-[11px] font-medium text-slate-300">
+        <a href="./index.html" class="hover:text-white">Home</a>
+        <span class="mx-1.5 text-slate-500">/</span>
+        <span class="text-white">Quality</span>
+      </div>
+      <div class="mt-3 max-w-3xl border-l-4 border-[#D71920] pl-5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">CAMPAUTO Assurance Framework</p>
+        <h1 class="mt-2 font-heading text-3xl font-extrabold text-white sm:text-4xl">Quality Standards &amp; Evaluation</h1>
+        <p class="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
+          Built on over three decades of distribution experience from Cyber Automobiles Pvt. Ltd., every CAMPAUTO component line is governed by manufacturer sourcing, product evaluation, quality control, and ongoing dealer and mechanic feedback.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section Anchor Tabs -->
+    <div class="border-t border-white/15 bg-white text-[#1F2633]">
+      <div class="mx-auto flex max-w-7xl overflow-x-auto px-4 sm:px-6">
+        <a href="#standards" class="section-tab">1. Quality Standards</a>
+        <a href="#partners" class="section-tab">2. Manufacturing Partners</a>
+        <a href="#testing" class="section-tab">3. Testing &amp; Inspection</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Quality Standards -->
+  <section id="standards" class="border-b border-[#D5DAE2] bg-white py-16 sm:py-20 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4 space-y-3">
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Section 01</p>
+        <h2 class="font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Quality Standards</h2>
+        <p class="text-sm leading-relaxed text-[#566275]">
+          Our core quality commitments guide how automotive spare parts are selected, procured, inspected, and improved across two-wheeler and four-wheeler categories.
+        </p>
+        <div class="border-l-2 border-[#C9D0DC] pl-3 text-xs text-[#566275] leading-relaxed">
+          <strong class="text-[#101D35]">Disclosure:</strong> No certification logos, ISO registration numbers, or third-party accreditation badges are displayed unless formally supplied and verified by management.
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <div class="border-y border-[#D5DAE2] divide-y divide-[#D5DAE2]">
+          <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+            <div class="sm:col-span-5">
+              <p class="font-mono-code text-[11px] font-semibold text-[#D71920]">QS-01</p>
+              <h3 class="mt-0.5 text-sm font-bold text-[#101D35]">Sourcing from leading OEM and Tier-1 manufacturers</h3>
+            </div>
+            <p class="sm:col-span-7 text-sm leading-relaxed text-[#566275]">
+              CAMPAUTO leverages Cyber Automobiles Pvt. Ltd.'s long-standing distribution relationships to source components from established OEM and Tier-1 manufacturers specialised in each spare-parts category.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+            <div class="sm:col-span-5">
+              <p class="font-mono-code text-[11px] font-semibold text-[#D71920]">QS-02</p>
+              <h3 class="mt-0.5 text-sm font-bold text-[#101D35]">Rigorous product selection and evaluation</h3>
+            </div>
+            <p class="sm:col-span-7 text-sm leading-relaxed text-[#566275]">
+              Rather than relying on a single vendor across every assembly, components are evaluated category by category for fitment consistency, finish, and operational reliability before inclusion in the CAMPAUTO range.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+            <div class="sm:col-span-5">
+              <p class="font-mono-code text-[11px] font-semibold text-[#D71920]">QS-03</p>
+              <h3 class="mt-0.5 text-sm font-bold text-[#101D35]">Strict quality control procedures</h3>
+            </div>
+            <p class="sm:col-span-7 text-sm leading-relaxed text-[#566275]">
+              Structured quality control checkpoints and standardised packaging practices are maintained across handling and dispatch to safeguard parts throughout the South India supply chain.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+            <div class="sm:col-span-5">
+              <p class="font-mono-code text-[11px] font-semibold text-[#D71920]">QS-04</p>
+              <h3 class="mt-0.5 text-sm font-bold text-[#101D35]">Continuous feedback from dealers and mechanics</h3>
+            </div>
+            <p class="sm:col-span-7 text-sm leading-relaxed text-[#566275]">
+              Insights gathered through 6,000+ active dealers and our 60+ field marketing professionals ensure real-world workshop feedback directly informs ongoing supplier evaluation and product refinement.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Manufacturing Partners -->
+  <section id="partners" class="border-b border-[#D5DAE2] bg-[#F5F7FA] py-16 sm:py-20 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-10">
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Section 02</p>
+          <h2 class="font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Manufacturing Partners</h2>
+          <p class="text-sm leading-relaxed text-[#566275]">
+            Over more than 30 years of automotive spare parts distribution, Cyber Automobiles Pvt. Ltd. observed that individual manufacturers excel in specific component groups. CAMPAUTO unites evaluated components from leading OEM and Tier-1 suppliers under a single dependable brand.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="border border-[#D5DAE2] bg-white">
+            <div class="border-b border-[#D5DAE2] bg-[#FAFBFD] px-5 py-3 flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#101D35]">Sourcing Selection Principles</h3>
+              <span class="font-mono-code text-[11px] text-[#566275]">OEM &amp; TIER-1</span>
+            </div>
+            <div class="divide-y divide-[#EBEEF2] text-sm">
+              <div class="px-5 py-4 grid grid-cols-1 gap-1 sm:grid-cols-3 sm:gap-4">
+                <strong class="text-[#101D35]">Category Specialisation</strong>
+                <span class="sm:col-span-2 text-[#566275]">Selecting suppliers according to demonstrated strength in engine, brake, suspension, electrical, rubber, or cable assemblies.</span>
+              </div>
+              <div class="px-5 py-4 grid grid-cols-1 gap-1 sm:grid-cols-3 sm:gap-4">
+                <strong class="text-[#101D35]">Supply Continuity</strong>
+                <span class="sm:col-span-2 text-[#566275]">Prioritising manufacturing partners capable of supporting consistent replenishment across 6,000+ active dealers.</span>
+              </div>
+              <div class="px-5 py-4 grid grid-cols-1 gap-1 sm:grid-cols-3 sm:gap-4">
+                <strong class="text-[#101D35]">Ongoing Review</strong>
+                <span class="sm:col-span-2 text-[#566275]">Evaluating partner consistency against incoming quality observations and feedback reported from the field.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transparent Pending Disclosure -->
+      <div class="border border-dashed border-[#9AA5B8] bg-white p-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="font-mono-code text-[11px] font-semibold uppercase tracking-wider text-[#D71920]">Partner Directory Status</p>
+            <h3 class="mt-1 font-heading text-base font-bold text-[#101D35]">Named manufacturing partner disclosures pending authorisation</h3>
+            <p class="mt-1 text-xs leading-relaxed text-[#566275]">
+              Specific supplier names, plant locations, and manufacturer logos are intentionally omitted until authorised for public release by Cyber Automobiles Pvt. Ltd.
+            </p>
+          </div>
+          <a href="./index.html#contact" class="inline-flex h-9 shrink-0 items-center justify-center border border-[#101D35] bg-white px-4 text-xs font-semibold text-[#101D35] rounded-[2px] hover:bg-[#101D35] hover:text-white transition-colors">
+            Enquire With Team
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Testing & Inspection -->
+  <section id="testing" class="border-b border-[#D5DAE2] bg-white py-16 sm:py-20 scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-6 space-y-5">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D71920]">Section 03</p>
+          <h2 class="mt-1 font-heading text-2xl font-bold text-[#101D35] sm:text-3xl">Testing &amp; Inspection</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#566275]">
+            Inspection and verification workflows follow practical automotive distribution controls rather than unverified laboratory claims. Every stage focuses on ensuring dealers receive parts ready for workshop installation.
+          </p>
+        </div>
+
+        <div class="border border-[#D5DAE2] divide-y divide-[#EBEEF2]">
+          <div class="p-4">
+            <h3 class="text-sm font-bold text-[#101D35]">Pre-Selection Evaluation</h3>
+            <p class="mt-1 text-xs leading-relaxed text-[#566275]">Review of candidate parts for vehicle-model compatibility, build finish, and baseline quality requirements prior to catalogue onboarding.</p>
+          </div>
+          <div class="p-4">
+            <h3 class="text-sm font-bold text-[#101D35]">Receiving &amp; Quality Control Checks</h3>
+            <p class="mt-1 text-xs leading-relaxed text-[#566275]">Inspection procedures executed during stock intake and order preparation to verify part identification, quantity accuracy, and physical condition.</p>
+          </div>
+          <div class="p-4">
+            <h3 class="text-sm font-bold text-[#101D35]">Packaging &amp; Dispatch Integrity</h3>
+            <p class="mt-1 text-xs leading-relaxed text-[#566275]">Protective handling and clear CAMPAUTO part-number labelling to prevent damage or mix-ups across regional warehouse and fleet routes.</p>
+          </div>
+          <div class="p-4">
+            <h3 class="text-sm font-bold text-[#101D35]">Post-Supply Feedback Loop</h3>
+            <p class="mt-1 text-xs leading-relaxed text-[#566275]">Continuous feedback from dealers and mechanics is logged and reviewed to drive corrective action and maintain dependable component standards.</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-[#566275]">
+          Note: Specific laboratory equipment lists, tolerance charts, or test reports are not published here until verified documents are supplied.
+        </p>
+      </div>
+
+      <!-- Clearly Marked Development Placeholder -->
+      <div class="lg:col-span-6 space-y-4">
+        <div class="border border-dashed border-[#9AA5B8] bg-white p-3">
+          <div class="placeholder-frame flex aspect-[4/3] flex-col items-center justify-center border border-[#D5DAE2] p-6 text-center">
+            <span class="font-mono-code border border-[#D71920] bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#D71920]">
+              Dev Image Placeholder
+            </span>
+            <p class="mt-3 font-heading text-base font-bold text-[#101D35]">Quality Inspection Photograph</p>
+            <p class="mt-1 max-w-sm text-xs text-[#566275]">
+              Replace this placeholder with a genuine company photograph of CAMPAUTO incoming quality inspection or warehouse checking operations before production launch.
+            </p>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-[11px] text-[#566275]">
+            <span class="font-mono-code">SLOT: quality-inspection-01</span>
+            <span>Status: Pending company photo</span>
+          </div>
+        </div>
+
+        <div class="border border-[#D5DAE2] bg-[#FAFBFD] p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-xs font-bold text-[#101D35]">Explore Evaluated Product Lines</p>
+            <p class="mt-0.5 text-xs text-[#566275]">Browse 2,416 part numbers and official MRPs across 121 categories.</p>
+          </div>
+          <a href="./products.html" class="inline-flex h-9 shrink-0 items-center justify-center bg-[#101D35] px-4 text-xs font-semibold text-white rounded-[2px] hover:bg-[#D71920] transition-colors">
+            Open Catalogue
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-link Strip -->
+  <section class="bg-[#F5F7FA] py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#D71920]">Next Section</p>
+        <h2 class="mt-1 font-heading text-xl font-bold text-[#101D35]">Explore CAMPAUTO Infrastructure &amp; Distribution Network</h2>
+        <p class="mt-1 text-sm text-[#566275]">Warehouse Network, Dealer Network, Logistics Fleet, Marketing Team, and Hyderabad hub map.</p>
+      </div>
+      <a href="./infrastructure.html" class="inline-flex h-10 shrink-0 items-center justify-center border border-[#101D35] bg-white px-5 text-xs font-semibold text-[#101D35] rounded-[2px] hover:bg-[#101D35] hover:text-white transition-colors">
+        View Infrastructure &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t-[3px] border-[#D71920] bg-[#0D1829] text-slate-300">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <img src="./images/campauto-logo-light.png" alt="CAMPAUTO" class="h-8 w-auto object-contain" />
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">
+          Flagship spare parts brand of Cyber Automobiles Pvt. Ltd., serving automotive dealers across South India for over 30 years.
+        </p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="mb-3 font-bold uppercase tracking-wider text-white">Company</p>
+        <p><a href="./index.html#about" class="hover:text-white">About &amp; Legacy</a></p>
+        <p><a href="./quality.html" class="text-white font-semibold">Quality</a></p>
+        <p><a href="./infrastructure.html" class="hover:text-white">Infrastructure</a></p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="mb-3 font-bold uppercase tracking-wider text-white">Products</p>
+        <p><a href="./products.html?segment=two-wheeler" class="hover:text-white">Two Wheeler Parts</a></p>
+        <p><a href="./products.html?segment=four-wheeler" class="hover:text-white">Four Wheeler Parts</a></p>
+        <p><a href="./products.html" class="hover:text-white">Official MRP Catalogue</a></p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="mb-3 font-bold uppercase tracking-wider text-white">Dealers</p>
+        <p><a href="./index.html#dealer" class="hover:text-white">Become a Dealer</a></p>
+        <p><a href="./products.html" class="hover:text-white">Order Request List</a></p>
+        <p><a href="./index.html#contact" class="hover:text-white">Contact</a></p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-[11px] text-slate-400">
+      &copy; <span id="yr"></span> Cyber Automobiles Pvt. Ltd. &middot; CAMPAUTO. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    function toggleMobileMenu() {
+      const m = document.getElementById("mobile-menu");
+      m.classList.toggle("hidden");
+      document.getElementById("mobile-toggle").setAttribute("aria-expanded", String(!m.classList.contains("hidden")));
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem("campauto_gh_order_v1") || "[]");
+      if (Array.isArray(saved)) {
+        document.getElementById("hdr-order-count").textContent = saved.reduce((s, x) => s + (x.qty || 0), 0);
+      }
+    } catch {}
+  </script>
+</body>
+</html>
